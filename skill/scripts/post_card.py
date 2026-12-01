@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""The post picture: a run's numbers as a 1080 x 1350 card for X, Threads and Instagram, in 7 styles and 22 layouts
+"""The post picture: a run's numbers as a 1080 x 1350 card for X, Threads and Instagram, in 7 styles and 30 layouts
 across every REA Viral report type (references/post.md).
 
-    python3 post_card.py <run folder> [--type teardown|report|post|format|account|draft|writing|comments|compare|topic]
-                         [--layout t1..t5|r1..r6|p1..p3|f1..f2|a1..a2|d1|w1|c1|x1|all]
+    python3 post_card.py <run folder> [--type teardown|report|post|format|account|draft|writing|comments|compare|topic|
+                                            versus|comparison]
+                         [--layout t1..t5|r1..r6|p1..p3|f1..f2|a1..a2|d1|w1|c1|x1|v1..v4|m1..m4|all]
                          [--skin cobalt|redword|night|holo|paper|warm|glass|all]
                          [--card card.json] [--format ID] [--draft PATH] [--pair A,B] [--vs FOLDER2]
+                         [--pick ID,ID,...] [--top N]
                          [--out post-card.png] [--scale 1] [--browser chrome|chromium|<path>]
                          [--html-only] [--check]
 
@@ -20,6 +22,8 @@ Card types (auto-detected from the folder or --layout):
 - writing  (w1):     writing / voice breakdown (writing.json: openings, length bands, asks with x usual)
 - comments (c1):     comment tactics (comments.json: own comments, reply rate, follow intent, echo prompts)
 - compare  (x1):     compare two formats (--pair a,b) or two accounts (--vs <run2>) side by side
+- versus     (v1..v4): a comparison run (compare.json, references/compare.md) with 2 items, or 2 picked (--pick a,b)
+- comparison (m1..m4): a comparison run with 3 to 6 items (--top N or --pick a,b,c...)
 
 Rules checked (--check, exit 1 with line to fix):
 - real script-computed numbers only (placeholders in teardown/report; no invented numbers);
@@ -58,6 +62,8 @@ LAYOUTS = {
     "comments": ("c1",),
     "compare": ("x1",),
     "topic": ("r6",),
+    "versus": ("v1", "v2", "v3", "v4"),
+    "comparison": ("m1", "m2", "m3", "m4"),
 }
 LAYOUT_NAMES = {
     "t1": "Scorecard", "t2": "2x2 numbers", "t3": "Hero number + checklist", "t4": "The proof post",
@@ -68,10 +74,13 @@ LAYOUT_NAMES = {
     "f1": "Recipe blueprint", "f2": "Scorecard + examples",
     "a1": "Account scorecard", "a2": "Format bars + tip",
     "d1": "Draft check", "w1": "Writing & voice", "c1": "Comment tactics", "x1": "Compare two",
+    "v1": "Tale of the tape", "v2": "Tug of war", "v3": "The duel", "v4": "Scoreboard",
+    "m1": "Ranked bars", "m2": "Table", "m3": "Tiles", "m4": "Podium",
 }
 DEFAULT_LAYOUT = {
     "teardown": "t1", "report": "r2", "post": "p1", "format": "f1", "account": "a1",
     "draft": "d1", "writing": "w1", "comments": "c1", "compare": "x1", "topic": "r6",
+    "versus": "v1", "comparison": "m1",
 }
 FAMILY = {"cobalt": "Poppins", "redword": "Red Hat Display", "holo": "Archivo", "night": "Inter Tight",
           "paper": "Inter Tight", "warm": "Inter Tight", "glass": "Inter Tight"}
@@ -81,6 +90,8 @@ ICON = {
     "p1": "bubble", "p2": "key", "p3": "arrow-up",
     "f1": "key", "f2": "king", "a1": "key", "a2": "arrow-up",
     "d1": "bubble", "w1": "key", "c1": "bubble", "x1": "king",
+    "v1": "king", "v2": "arrow-up", "v3": "king", "v4": "key",
+    "m1": "arrow-up", "m2": "key", "m3": "king", "m4": "king",
 }
 RED = {"key": "cursor", "king": "cursor", "arrow-up": "arrow-up", "bubble": "bubble"}
 NO_ICON = ("holo", "paper", "warm", "glass")
@@ -1298,6 +1309,262 @@ class Card:
             "brand": "Measured with <b>REA Viral</b>",
         }
 
+    # ------------------------------------------------------------------ 11. versus (v1-v4) and comparison (m1-m4)
+    def _cmp_load(self):
+        """compare.json checked by compare.py's own rules, and its full numbers (references/compare.md)."""
+        import compare as CMP
+        p = os.path.join(self.folder, "compare.json")
+        if not os.path.exists(p):
+            die("no compare.json in %s: versus and comparison cards come from a comparison run (references/compare.md)" % self.folder)
+        try:
+            doc = read_json(p)
+        except ValueError as e:
+            die("compare.json does not parse: %s" % e)
+        max_age = int(doc.get("max_age_days") or 30)
+        work = json.loads(json.dumps(doc))
+        chk, mets, srcs = CMP.check_doc(work, max_age)
+        if chk.errors:
+            self.errors += ["compare.json: " + e for e in chk.errors]
+            return None
+        return CMP, doc, CMP.compute(work, mets, srcs, max_age), max_age
+
+    def _cmp_ids(self, spec, pick, top, full, versus):
+        ranking = full["ranking"]
+        if pick:
+            ids = [x.strip() for x in str(pick).split(",") if x.strip()]
+        elif spec.get("items"):
+            ids = [str(x) for x in spec["items"]]
+        elif top:
+            ids = ranking[:top]
+        else:
+            ids = ranking[:2] if versus else ranking[:6]
+        bad = [i for i in ids if i not in ranking]
+        if bad:
+            self.errors.append("items %s are not in compare.json (its ids: %s)" % (", ".join(bad), ", ".join(ranking)))
+            return None
+        if len(set(ids)) != len(ids):
+            self.errors.append("items: an id is named twice")
+            return None
+        if versus and len(ids) != 2:
+            self.errors.append("a versus card (v1-v4) sets exactly 2 items against each other: --pick a,b or \"items\" in card.json")
+            return None
+        if not versus and not 3 <= len(ids) <= 6:
+            self.errors.append("a comparison card (m1-m4) holds 3 to 6 items (%d given); for 2 use a versus card (v1-v4)" % len(ids))
+            return None
+        return ids
+
+    def _cmp_sub(self, CMP, doc, ids, max_age):
+        """The numbers again for the items on the card only: best, ranks and gaps are of what the card shows."""
+        sub = json.loads(json.dumps(doc))
+        by = dict((it["id"], it) for it in sub.get("items") or [])
+        sub["items"] = [by[i] for i in ids]
+        chk, mets, srcs = CMP.check_doc(sub, max_age)
+        return CMP.compute(sub, mets, srcs, max_age)
+
+    def _cmp_rows(self, spec, r, limit):
+        all_ids = [m["id"] for m in r["metrics"]]
+        rows = [str(x) for x in (spec.get("rows") or all_ids)]
+        bad = [x for x in rows if x not in all_ids]
+        if bad:
+            self.errors.append("rows %s are not measures of compare.json (%s)" % (", ".join(bad), ", ".join(all_ids)))
+            return [r["main"]]
+        rows = [r["main"]] + [x for x in rows if x != r["main"]]
+        if len(rows) > limit:
+            self.warnings.append("this card fits %d rows: left out %s" % (limit, ", ".join(rows[limit:])))
+            rows = rows[:limit]
+        return rows
+
+    @staticmethod
+    def _cell(c):
+        if c.get("v") is None:
+            why = str(c.get("why") or "").strip()
+            return html.escape(why[:1].upper() + why[1:]) if why and len(why) <= 16 else "—"
+        return html.escape(c["text"]) + (("<sup>%s</sup>" % html.escape(c["mark"])) if c.get("mark") else "")
+
+    @staticmethod
+    def _dir(m):
+        return {"lower": "lower wins", "higher": "higher wins", "yes": "yes wins", "no": "no wins"}.get(m["better"], "")
+
+    @staticmethod
+    def _win_tag(m, best_of_many=False):
+        if m.get("win_word"):
+            return m["win_word"]
+        if m["format"] == "money" and m["better"] == "lower":
+            return "Cheapest" if best_of_many else "Cheaper"
+        if best_of_many:
+            return "Lowest" if m["better"] == "lower" else "Highest"
+        return "Lower" if m["better"] == "lower" else "Higher"
+
+    def _cmp_fill(self, where, raw, facts):
+        if raw is None or raw == "":
+            return ""
+        raw = str(raw)
+        self.lint(where, raw, strict=False)
+        out = md(X_RE.sub("\\1×", raw))
+
+        def sub(m):
+            k = m.group(1)
+            if facts.get(k) is None:
+                self.errors.append("%s: {%s} is not a fact of the items on this card (COMPARE.md lists them: %s)" % (
+                    where, k, ", ".join(sorted(x for x, v in facts.items() if v is not None))))
+                return m.group(0)
+            return html.escape(str(facts[k]))
+        return re.sub(r"\{([a-z_]+)\}", sub, out)
+
+    def _cmp_common(self, r, rows_ids, kind, spec, facts):
+        mets = dict((m["id"], m) for m in r["metrics"])
+        main = mets[r["main"]]
+        shown = [x["values"][mid] for x in r["items"] for mid in rows_ids]
+        money = main["format"] == "money"
+        reads = (r.get("read_from"), r.get("as_of"))
+        when = short_date(reads[1]) if reads[0] == reads[1] or not reads[0] else "%s – %s" % (short_date(reads[0]), short_date(reads[1]))
+        if reads[1]:
+            when += ", " + str(reads[1])[:4]
+        marks = []
+        if any(c.get("claim") for c in shown):
+            marks.append("* the vendor's own figure")
+        if any(c.get("unlike") for c in shown):
+            marks.append("† not like for like")
+        foot = spec.get("foot")
+        if foot:
+            foot = self._safe_prose("foot", foot)
+        else:
+            foot = html.escape(" · ".join([("Prices read " if money else "Read ") + when] + marks + ["COMPARE.md"]))
+        if r.get("disclosure"):
+            foot = html.escape(r["disclosure"]) + " · " + foot
+        stale = any(c.get("stale") for c in shown)
+        badge = ("Some %s over %d days old" % ("prices" if money else "data", r["max_age_days"])) if stale else ""
+        word = "Versus" if kind == "versus" else "Comparison"
+        return {
+            "kicker": self._safe_prose("kicker", spec.get("kicker") or (word + ((" · " + r["subject"]) if r.get("subject") else ""))),
+            "title": self._safe_prose("title", spec.get("title") or r["question"]),
+            "sub": self._safe_prose("sub", spec.get("sub") if spec.get("sub") is not None else r["conditions"]),
+            "badge": badge,
+            "verdict": {"n": self._cmp_fill("verdict.n", (spec.get("verdict") or {}).get("n"), facts),
+                        "label": self._cmp_fill("verdict.label", (spec.get("verdict") or {}).get("label"), facts)}
+            if spec.get("verdict") else None,
+            "foot": foot, "brand": "Compared with <b>REA Viral</b>",
+        }
+
+    def versus_card(self, spec, pick=None):
+        got = self._cmp_load()
+        if not got:
+            return {}
+        CMP, doc, full, max_age = got
+        ids = self._cmp_ids(spec, pick, None, full, versus=True)
+        if not ids:
+            return {}
+        r = self._cmp_sub(CMP, doc, ids, max_age)
+        by = dict((x["id"], x) for x in r["items"])
+        A, B = by[ids[0]], by[ids[1]]
+        rows_ids = self._cmp_rows(spec, r, 6)
+        mets = dict((m["id"], m) for m in r["metrics"])
+        main = mets[r["main"]]
+
+        def fair(c):
+            return c["v"] is not None and not c["unlike"]
+
+        def share(m, ca, cb):
+            if not (fair(ca) and fair(cb)):
+                return None
+            if m["better"] in ("lower", "higher"):
+                a, b = float(ca["v"]), float(cb["v"])
+                if a <= 0 or b <= 0:
+                    return 0.5
+                return round((1 / a) / ((1 / a) + (1 / b)) if m["better"] == "lower" else a / (a + b), 4)
+            if m["better"] in ("yes", "no"):
+                if bool(ca["v"]) == bool(cb["v"]):
+                    return 0.5
+                return 0.72 if bool(ca["v"]) == (m["better"] == "yes") else 0.28
+            return None
+        rows, won, ties, counted = [], {"a": 0, "b": 0}, 0, 0
+        for mid in rows_ids:
+            m = mets[mid]
+            ca, cb = A["values"][mid], B["values"][mid]
+            w = "a" if m["winner_ids"] == [A["id"]] else ("b" if m["winner_ids"] == [B["id"]] else ("tie" if len(m["winner_ids"]) == 2 else ""))
+            if not m["counts"]:
+                w = ""  # shown, never lit: a row that restates another (or has no winner) does not decide a versus
+            if m["counts"] and m["fair_values"] >= 2 and m["winner_ids"]:
+                counted += 1
+                if w in won:
+                    won[w] += 1
+                elif w == "tie":
+                    ties += 1
+            rows.append({"k": html.escape(m["label"]), "u": html.escape(m["unit"] or ""), "a": self._cell(ca),
+                         "b": self._cell(cb), "w": w, "s": share(m, ca, cb), "main": mid == r["main"]})
+        mw = main["winner_ids"]
+        a_win = True if mw == [A["id"]] else (False if mw == [B["id"]] else None)
+        tag = html.escape(spec.get("tag") or self._win_tag(main))
+
+        def side(x, win):
+            return {"name": html.escape(x["name"]), "sub": html.escape(x.get("sub") or ""), "short": html.escape(_trim(x["name"], 20)),
+                    "n": self._cell(x["values"][r["main"]]),
+                    "hl": html.escape(main["label"] + ((", " + main["unit"]) if main["unit"] else "")),
+                    "win": win, "tag": tag if win else ""}
+        facts = dict(r["facts"])
+        first, second = (A, B) if a_win is not False else (B, A)
+        k1, k2 = ("a", "b") if first is A else ("b", "a")
+        facts.update({"a": A["name"], "b": B["name"], "a_value": A["values"][r["main"]]["text"],
+                      "b_value": B["values"][r["main"]]["text"], "label": main["label"],
+                      "label_l": main["label"][:1].lower() + main["label"][1:], "unit": main["unit"] or None,
+                      "score": "%d\u2060–\u2060%d" % (won[k1], won[k2]), "rows": counted, "ties": ties})
+        if a_win is None:
+            for k in ("winner", "loser", "winner_value", "loser_value", "gap"):
+                facts[k] = None
+        else:
+            facts["gap"] = second["values"][r["main"]]["gap_text"]
+        out = self._cmp_common(r, rows_ids, "versus", spec, facts)
+        out.update({"type": "versus", "a": side(A, a_win), "b": side(B, None if a_win is None else (not a_win)),
+                    "rows": rows, "n": len(rows),
+                    "score": {"a": won["a"], "b": won["b"], "ties": ties, "of": counted,
+                              "label": "rows won of %d%s" % (counted, (" · %d tie%s" % (ties, "" if ties == 1 else "s")) if ties else "")}})
+        return out
+
+    def comparison_card(self, spec, pick=None, top=None):
+        got = self._cmp_load()
+        if not got:
+            return {}
+        CMP, doc, full, max_age = got
+        ids = self._cmp_ids(spec, pick, top, full, versus=False)
+        if not ids:
+            return {}
+        r = self._cmp_sub(CMP, doc, ids, max_age)
+        rows_ids = self._cmp_rows(spec, r, 4)
+        mets = dict((m["id"], m) for m in r["metrics"])
+        main = mets[r["main"]]
+        vals = [float(x["values"][r["main"]]["v"]) for x in r["items"] if x["values"][r["main"]]["v"] is not None]
+        mx = max(vals) if vals else 0
+        tag = html.escape(spec.get("tag") or self._win_tag(main, best_of_many=True))
+        items = []
+        for x in r["items"]:
+            c = x["values"][r["main"]]
+            gap = ("Tie" if c["tie"] else tag) if c["best"] else html.escape(c.get("gap_text") or "")
+            items.append({
+                "rank": x["rank"], "name": html.escape(x["name"]), "sub": html.escape(x.get("sub") or ""),
+                "n": self._cell(c), "na": c["v"] is None, "best": bool(c["best"]), "gap": gap,
+                "tag": (("Tie" if c["tie"] else tag) if c["best"] else ""),
+                "bar": round(float(c["v"]) / mx, 4) if (c["v"] is not None and mx > 0) else 0,
+                "cells": [{"t": self._cell(x["values"][mid]), "best": bool(x["values"][mid]["best"]),
+                           "na": x["values"][mid]["v"] is None} for mid in rows_ids],
+                "stats": [{"k": html.escape(mets[mid]["label"]), "v": self._cell(x["values"][mid]),
+                           "best": bool(x["values"][mid]["best"])} for mid in rows_ids if mid != r["main"]][:2],
+            })
+        facts = dict(r["facts"])
+        facts.update({"label": main["label"], "label_l": main["label"][:1].lower() + main["label"][1:],
+                      "unit": main["unit"] or None, "count": len(items)})
+        if facts.get("tie_at_top"):
+            names = [x["name"] for x in r["items"] if x["id"] in main["winner_ids"]]
+            facts["tied"] = (", ".join(names[:-1]) + " and " + names[-1]) if len(names) > 1 else None
+        out = self._cmp_common(r, rows_ids, "comparison", spec, facts)
+        out.update({
+            "type": "comparison", "item_word": html.escape(spec.get("item_word") or r.get("item_word") or "Item"),
+            "main": {"k": html.escape(main["label"]), "u": html.escape(main["unit"] or ""), "dir": self._dir(main)},
+            "cols": [{"k": html.escape(mets[mid]["label"]), "u": html.escape(mets[mid]["unit"] or ""), "dir": self._dir(mets[mid])}
+                     for mid in rows_ids],
+            "items": items, "n": len(items),
+        })
+        return out
+
     # ------------------------------------------------------------------ 10. topic check (r6)
     def topic(self, spec):
         f = self.folder
@@ -1446,7 +1713,52 @@ def draft_report(folder):
             "works": [c[1] for c in cand if c[0] >= 1][:MAX_ITEMS], "doesnt": [c[1] for c in cand if c[0] < 1][:MAX_ITEMS]}
 
 
-def draft_spec(folder, kind, fmt_id=None, draft_path=None, pair=None, vs=None):
+def draft_compare(folder, kind, pick=None, top=None):
+    """A first card.json for a comparison run: the question as the title, the conditions as the line under it, and a
+    verdict with the facts as placeholders (filled from the items on the card; rewrite it in plain words)."""
+    import compare as CMP
+    spec = {"schema": "rea-viral/card@1", "type": kind, "layout": DEFAULT_LAYOUT[kind], "skin": "cobalt"}
+    try:
+        doc = read_json(os.path.join(folder, "compare.json"))
+    except (OSError, ValueError):
+        return spec
+    max_age = int(doc.get("max_age_days") or 30)
+    work = json.loads(json.dumps(doc))
+    chk, mets, srcs = CMP.check_doc(work, max_age)
+    if chk.errors:
+        return spec
+    full = CMP.compute(work, mets, srcs, max_age)
+    ranking = full["ranking"]
+    if pick:
+        ids = [x.strip() for x in pick.split(",") if x.strip()]
+    elif top:
+        ids = ranking[:top]
+    else:
+        ids = ranking[:2] if kind == "versus" else ranking[:6]
+    main = next(m for m in full["metrics"] if m["id"] == full["main"])
+    lab_l = main["label"][:1].lower() + main["label"][1:]
+    unit = (" " + main["unit"]) if main["unit"] else ""
+    money_low = main["format"] == "money" and main["better"] == "lower"
+    low = main["better"] == "lower"
+    if kind == "versus":
+        verdict = {"n": "{gap}", "label": ("**{winner}** is cheaper: {winner_value} against {loser_value}%s. Rows won: {score}." % unit)
+                   if money_low else ("**{winner}** has the %s %s: {winner_value} against {loser_value}. Rows won: {score}." % (
+                       "lower" if low else "higher", lab_l))}
+    else:
+        verdict = {"n": "{best_value}", "label": ("**{best}** is the cheapest at {best_value}%s; {worst} costs {spread} as much." % unit)
+                   if money_low else ("**{best}** has the %s %s at {best_value}; {worst} is {spread} %s." % (
+                       "lowest" if low else "highest", lab_l, "that" if low else "lower"))}
+    spec.update({
+        "kicker": ("Versus" if kind == "versus" else "Comparison") + ((" · " + full["subject"]) if full.get("subject") else ""),
+        "title": full["question"], "sub": full["conditions"], "items": ids,
+        "rows": [m["id"] for m in full["metrics"]][:(6 if kind == "versus" else 4)], "verdict": verdict,
+    })
+    return spec
+
+
+def draft_spec(folder, kind, fmt_id=None, draft_path=None, pair=None, vs=None, pick=None, top=None):
+    if kind in ("versus", "comparison"):
+        return draft_compare(folder, kind, pick, top)
     if kind == "teardown":
         return draft_teardown(folder)
     if kind == "report":
@@ -1530,10 +1842,12 @@ LAYOUT_KIND = {
     "f1": "format", "f2": "format",
     "a1": "account", "a2": "account",
     "d1": "draft", "w1": "writing", "c1": "comments", "x1": "compare",
+    "v1": "versus", "v2": "versus", "v3": "versus", "v4": "versus",
+    "m1": "comparison", "m2": "comparison", "m3": "comparison", "m4": "comparison",
 }
 
 
-def kind_of(folder, want_type, want_layout=None, fmt_id=None, draft_path=None, pair=None, vs=None):
+def kind_of(folder, want_type, want_layout=None, fmt_id=None, draft_path=None, pair=None, vs=None, pick=None):
     if want_type:
         return want_type
     if want_layout and want_layout != "all" and want_layout in LAYOUT_KIND:
@@ -1545,6 +1859,14 @@ def kind_of(folder, want_type, want_layout=None, fmt_id=None, draft_path=None, p
         return "draft"
     if pair or vs:
         return "compare"
+    if os.path.exists(os.path.join(folder, "compare.json")):
+        try:
+            n = len(read_json(os.path.join(folder, "compare.json")).get("items") or [])
+        except (OSError, ValueError):
+            n = 0
+        if pick:
+            n = len([x for x in str(pick).split(",") if x.strip()])
+        return "versus" if n == 2 else "comparison"
     if fmt_id:
         return "format"
     if os.path.exists(os.path.join(folder, "topic.json")):
@@ -1561,20 +1883,22 @@ def kind_of(folder, want_type, want_layout=None, fmt_id=None, draft_path=None, p
         return "writing"
     if os.path.exists(os.path.join(folder, "comments.json")):
         return "comments"
-    die("%s has no recognized run outputs (growth.json, niche.json, post.json, topic.json, analysis.json+radar.json, writing.json, or comments.json)" % folder)
+    die("%s has no recognized run outputs (growth.json, niche.json, post.json, topic.json, analysis.json+radar.json, writing.json, comments.json or compare.json)" % folder)
 
 
 def main(argv):
     ap = argparse.ArgumentParser(description="The post picture of a run (references/post.md).")
     ap.add_argument("folder")
     ap.add_argument("--type", choices=tuple(LAYOUTS.keys()))
-    ap.add_argument("--layout", help="t1..t5, r1..r6, p1..p3, f1..f2, a1..a2, d1, w1, c1, x1, or all")
+    ap.add_argument("--layout", help="t1..t5, r1..r6, p1..p3, f1..f2, a1..a2, d1, w1, c1, x1, v1..v4, m1..m4, or all")
     ap.add_argument("--skin", help="cobalt (default), redword, night, holo, paper, warm, glass, or all")
     ap.add_argument("--card", help="the card's lines (default: <run>/card.json; written as a draft when missing)")
     ap.add_argument("--format", dest="fmt_id", help="format id for format cards (f1, f2)")
     ap.add_argument("--draft", dest="draft_path", help="draft .md file for draft check card (d1)")
     ap.add_argument("--pair", help="two comma-separated format ids for compare card (x1)")
     ap.add_argument("--vs", help="second run folder for two-account compare card (x1)")
+    ap.add_argument("--pick", help="item ids of a comparison run, comma-separated: 2 for versus (v1-v4), 3-6 for comparison (m1-m4)")
+    ap.add_argument("--top", type=int, help="comparison (m1-m4): the first N items of the ranking (3-6)")
     ap.add_argument("--out", help="the PNG (default: <run>/post-card.png)")
     ap.add_argument("--scale", type=float, default=1, help="pixel density: 2 gives 2160 x 2700")
     ap.add_argument("--browser")
@@ -1584,7 +1908,7 @@ def main(argv):
     folder = os.path.abspath(a.folder)
     if not os.path.isdir(folder):
         die("no such folder: " + folder)
-    kind = kind_of(folder, a.type, a.layout, a.fmt_id, a.draft_path, a.pair, a.vs)
+    kind = kind_of(folder, a.type, a.layout, a.fmt_id, a.draft_path, a.pair, a.vs, a.pick)
     card_path = os.path.abspath(a.card) if a.card else os.path.join(folder, "card.json")
     drafted = False
     if os.path.exists(card_path):
@@ -1594,13 +1918,13 @@ def main(argv):
             die("%s does not parse: %s" % (card_path, e))
         # When the user explicitly asks for another card type/layout on a folder that already has card.json (e.g. --layout f1
         # on an account folder with a teardown card.json), auto-draft the requested type without clobbering card.json.
-        if not a.card and spec.get("type") and spec["type"] != kind and (a.type or a.layout or a.fmt_id or a.draft_path or a.pair or a.vs):
-            spec = draft_spec(folder, kind, a.fmt_id, a.draft_path, a.pair, a.vs)
+        if not a.card and spec.get("type") and spec["type"] != kind and (a.type or a.layout or a.fmt_id or a.draft_path or a.pair or a.vs or a.pick or a.top):
+            spec = draft_spec(folder, kind, a.fmt_id, a.draft_path, a.pair, a.vs, a.pick, a.top)
             drafted = True
     elif a.card:
         die("no such card file: " + card_path)
     else:
-        spec = draft_spec(folder, kind, a.fmt_id, a.draft_path, a.pair, a.vs)
+        spec = draft_spec(folder, kind, a.fmt_id, a.draft_path, a.pair, a.vs, a.pick, a.top)
         if spec is None:
             die("no card.json and nothing to draft it from: findings.json has no \"growth\" reading (growth.md, step 4); "
                 "write card.json yourself (references/post.md)", 1)
@@ -1631,6 +1955,10 @@ def main(argv):
         d = c.compare_card(spec, a.pair, a.vs)
     elif kind == "topic":
         d = c.topic(spec)
+    elif kind == "versus":
+        d = c.versus_card(spec, a.pick)
+    elif kind == "comparison":
+        d = c.comparison_card(spec, a.pick, a.top)
     else:
         die("unknown card type: %s" % kind)
 

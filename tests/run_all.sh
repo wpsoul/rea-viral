@@ -11,6 +11,7 @@ REPO="$(cd "$HERE/.." && pwd)"
 WORK="${1:-$(mktemp -d -t rea-viral-all)}"
 SK="$REPO/skill/scripts"
 mkdir -p "$WORK"
+WORK="$(cd "$WORK" && pwd)"   # absolute: the tests pass paths on to scripts that resolve them from a run folder
 fail=0
 step() { echo; echo "== $1"; }
 check() { if [ "$1" -ne 0 ]; then echo "FAILED: $2"; fail=1; fi; }
@@ -31,6 +32,8 @@ step "topic check (0.5.1): saturation, 6h momentum, lateness, standalone & niche
 python3 "$HERE/test_topic_check.py"; check $? test_topic_check.py
 step "post cards: post_card.py rules, standalone HTML, all 22 layouts and 7 styles at 1080x1350, fit step"
 python3 "$HERE/test_post_card.py" --work "$WORK/post-card"; check $? test_post_card.py
+step "a comparison (0.6.0): compare.py rules and numbers on a real RTX 4090 price run, --from-runs, versus v1-v4 and comparison m1-m4 cards at 3-6 items"
+python3 "$HERE/test_compare.py" --work "$WORK/compare"; check $? test_compare.py
 step "Basic remake renderer: frame-exact (WebM clip, Playwright's Chromium)"
 python3 "$HERE/test_render.py" --work "$WORK/render-webm"; check $? "test_render.py webm"
 if [ -d "/Applications/Google Chrome.app" ] || command -v google-chrome >/dev/null 2>&1; then

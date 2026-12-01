@@ -1,13 +1,15 @@
 # The post picture: 1080 × 1350 cards for X, Threads and Instagram
 
 Turn any REA Viral run — growth-mode teardown, niche report, topic check, post review, format recipe, plain account run,
-draft check, voice/writing sheet, comment tactics, or head-to-head comparison — into a shareable 4:5 (1080 × 1350) PNG
-card, plus a standalone `post-card.html` (its fonts and icon inside, opens anywhere).
+draft check, voice/writing sheet, comment tactics, compare two formats or accounts, or a comparison of any data (versus
+for 2 items, comparison for 3 to 6) — into a shareable 4:5 (1080 × 1350) PNG card, plus a standalone `post-card.html`
+(its fonts and icon inside, opens anywhere).
 
-- **Interactive design lab (all 22 layouts × 7 styles):** open `SKILL_DIR/templates/post/card.html` in any browser
-  (or `html/INTERFACE/rea-post-card-lab/index.html` in the repo). Switch between `All new (12)`, every report family,
-  all 7 styles / `All styles`, and `Real runs` / `Long text (fit test)` / `Fewer items`; click any card to inspect full
-  1080 × 1350 size.
+- **Interactive design lab (all 30 layouts × 7 styles):** open `SKILL_DIR/templates/post/card.html` in any browser
+  (or `html/INTERFACE/rea-post-card-lab/index.html` in the repo). It opens on `Versus + comparison 3–6`: the 4 versus
+  layouts, then the 4 comparison layouts at 3, 4, 5 and 6 items. Switch between every report family, all 7 styles /
+  `All styles`, the item count (comparison tab), and `Real runs` / `Long text (fit test)` / `Fewer items`; click any
+  card to inspect full 1080 × 1350 size.
 - **Command:**
 
 ```
@@ -16,10 +18,10 @@ python3 SKILL_DIR/scripts/post_card.py <run> [--type ...] [--layout ...] [--skin
 
 Default style: `cobalt`. Default layout comes from `card.json`'s `layout`, else auto-detected from `--type` or the run
 folder (`t1` teardown, `r2` niche report, `r6` topic check, `p1` post review, `f1` format recipe, `a1` account without
-growth, `d1` draft check, `w1` writing/voice, `c1` comment tactics, `x1` compare two). Pick the layout from what the
-run actually proves, not at random.
+growth, `d1` draft check, `w1` writing/voice, `c1` comment tactics, `x1` compare two, `v1` a comparison run with 2
+items, `m1` one with 3 to 6). Pick the layout from what the run actually proves, not at random.
 
-## Layouts (22 layouts across 9 report types)
+## Layouts (30 layouts across 11 report types)
 
 ### Account teardown (`t1`–`t5`) — `--type teardown`, needs `growth.json`
 
@@ -87,6 +89,33 @@ run actually proves, not at random.
 | ID | Name | When to pick it |
 |---|---|---|
 | `x1` | **Compare two** | Split `A vs B` card comparing two formats in one run (`--pair fmtA,fmtB`) or two accounts (`--vs path/to/other_run`) across aligned metrics with the winner highlighted per row. |
+
+### Versus (`v1`–`v4`) — `--type versus`, a comparison run (`compare.json`, `references/compare.md`) with 2 items or `--pick a,b`
+
+Any two things set against each other: two GPU clouds, two plans, two tools, two models, two accounts. Every number,
+every "best" and the rows won come from `compare.py`; only the words are yours.
+
+| ID | Name | When to pick it |
+|---|---|---|
+| `v1` | **Tale of the tape** (default) | Two corners with the main number each and a VS between them; the other rows (up to 5) down the middle, the winner's side marked. |
+| `v2` | **Tug of war** | A close fight: every row a bar split between the two (the better one gets the bigger part), the winner's part lit, the rows won on top. Rows with no fair pair are left out. |
+| `v3` | **The duel** | Two halves, one giant number each (a price, a speed) and up to 3 more rows beside it; VS on the seam. |
+| `v4` | **Scoreboard** | The rows decide it: the rows won big (`3 : 1`), then every row (up to 6) with its winner's cell lit. |
+
+Rows that do not count (a measure with no winner, `better: none`, or one made from a single other measure, like 100
+hours = price × 100) are shown but never lit, so the lit rows always match the score.
+
+### Comparison (`m1`–`m4`) — `--type comparison`, a comparison run with 3 to 6 items (`--top N`, `--pick a,b,c`)
+
+| ID | Name | When to pick it |
+|---|---|---|
+| `m1` | **Ranked bars** (default) | One measure decides: a bar from zero for each item, ranked, the best lit, how far each is from it (2.3× the lowest, −57 % for higher-is-better). |
+| `m2` | **Table** | Several measures matter: items down, up to 4 measures across with which way wins, the best of every column lit. |
+| `m3` | **Tiles** | Each item as its own tile: the main number and 2 more measures; the best tile lit. 3 = a row, 4 = 2 × 2, 5 = 3 + 2, 6 = 3 × 2. |
+| `m4` | **Podium** | A ranking story: the top 3 on steps (the best in the middle), the rest listed below. |
+
+Best, ranks and gaps are of the items on the card: `--top 3` of a 6-item comparison compares those 3. Every layout
+fits 3 to 6 items; spare height goes into the row spacing, the tiles or the podium, so 3 items fill the card too.
 
 ## Styles (skins), 7
 
@@ -180,6 +209,29 @@ and `{direction}`.
 }
 ```
 
+### Versus and comparison (`card.json`)
+
+```json
+{
+  "schema": "rea-viral/card@1",
+  "type": "versus",
+  "layout": "v1",
+  "skin": "cobalt",
+  "kicker": "Versus · RTX 4090 by the hour",
+  "title": "**Novita AI** vs **RunPod**: the one-cent fight",
+  "sub": "Both on-demand, 1 GPU, USD. Read Dec 1, 2026 on their own pricing pages.",
+  "items": ["novita", "runpod-community"],
+  "rows": ["price_hr", "spot_hr", "storage", "hours100"],
+  "verdict": {"n": "{score}", "label": "**{a}** is a cent cheaper by the hour; **{b}** keeps your files for a third less."}
+}
+```
+
+`items` (or `--pick`) chooses the items, `rows` the measures and their order (the main measure always comes first),
+`foot` replaces the automatic foot (the day read, the † and * marks, `COMPARE.md`), `tag` the winner's tag ("Cheaper",
+"Cheapest" by default for a price), `item_word` the table's first column. The verdict's placeholders are the facts of
+the items on the card (`references/compare.md`, step 7); an unknown one, or one with no value on this card, stops the
+card with a FIX line.
+
 ## Rules checked by `post_card.py`
 
 A failing rule prints `FIX: ...` and exits 1 (no PNG written):
@@ -206,11 +258,13 @@ A failing rule prints `FIX: ...` and exits 1 (no PNG written):
 
 ## Options and rendering
 
-- `--type teardown|report|topic|post|format|account|draft|writing|comments|compare` — override auto-detected card type.
+- `--type teardown|report|topic|post|format|account|draft|writing|comments|compare|versus|comparison` — override auto-detected card type.
 - `--format <id>` — pick the format id for `f1` / `f2`.
 - `--draft <path>` — path to a draft markdown file for `d1`.
 - `--pair <fmtA>,<fmtB>` — compare two formats inside one run on `x1`.
 - `--vs <other_run>` — compare two account runs head-to-head on `x1`.
+- `--pick a,b[,c...]` — the items of a comparison run: 2 make a versus card (`v1`–`v4`), 3 to 6 a comparison card.
+- `--top N` — the first N items of a comparison run's ranking (3 to 6) on `m1`–`m4`.
 - `--check` — check `card.json` rules only, write nothing.
 - `--html-only` — write the standalone HTML (fonts + icon embedded) without running a browser.
 - `--layout all` / `--skin all` — render every layout of the chosen type or every style into `<run>/post-cards/<skin>-<layout>.png` (or into `--out <dir>`).

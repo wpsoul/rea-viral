@@ -4,7 +4,8 @@
 //
 //   node render_card.mjs <card.html> <out.png> [<card2.html> <out2.png> ...] [--scale 1] [--browser chrome|chromium|<path>]
 //   node render_card.mjs --gallery <out dir> [--skins cobalt,night] [--layouts t1,r2] [--content sample|long|few]
-//                                                       every sample card of the template (the design lab's data)
+//                                           [--counts 3,4,5,6]   every sample card of the template (the design lab's data);
+//                                                                comparison layouts (m1-m4) once per item count
 //
 // Prints one JSON line per card: {"png", "ok", "zoom", "problems", "errors", "fonts"}. A card is not ok when its fit step
 // left text past its box or content on the foot, or when the page logged an error. Exit 0 = every card ok, 1 = a card
@@ -20,7 +21,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
 const opt = (k, d) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : d);
 const die = (m, code = 2) => { console.error('render_card: ' + m); process.exit(code); };
-const VALUED = new Set(['--scale', '--browser', '--gallery', '--skins', '--layouts', '--content', '--timeout']);
+const VALUED = new Set(['--scale', '--browser', '--gallery', '--skins', '--layouts', '--content', '--timeout', '--counts']);
 const pos = argv.filter((a, i) => !a.startsWith('--') && !VALUED.has(argv[i - 1]));
 
 if (!argv.length || argv.includes('-h') || argv.includes('--help')) {
@@ -60,13 +61,18 @@ const gallery = opt('--gallery', null);
 if (gallery) {
   const tpl = path.join(here, '..', 'templates', 'post', 'card.html');
   const skins = opt('--skins', 'cobalt,redword,night,holo,paper,warm,glass').split(',');
-  const want = opt('--layouts', 't1,t2,t3,t4,t5,r1,r2,r3,r4,r5,r6,p1,p2,p3,f1,f2,a1,a2,d1,w1,c1,x1').split(',');
+  const want = opt('--layouts', 't1,t2,t3,t4,t5,r1,r2,r3,r4,r5,r6,p1,p2,p3,f1,f2,a1,a2,d1,w1,c1,x1,v1,v2,v3,v4,m1,m2,m3,m4').split(',');
   const content = opt('--content', 'sample');
-  const KIND_OF = { t: 'teardown', r: 'report', p: 'post', f: 'format', a: 'account', d: 'draft', w: 'writing', c: 'comments', x: 'compare' };
+  const counts = opt('--counts', '3,4,5,6').split(',');
+  const KIND_OF = { t: 'teardown', r: 'report', p: 'post', f: 'format', a: 'account', d: 'draft', w: 'writing', c: 'comments', x: 'compare',
+    v: 'versus', m: 'comparison' };
   fs.mkdirSync(gallery, { recursive: true });
   for (const skin of skins) for (const id of want) {
     const kind = id === 'r6' ? 'topic' : (KIND_OF[id[0]] || 'teardown');
-    jobs.push({ url: pathToFileURL(tpl).href + `#${kind}&skin=${skin}&c=${content}&l=${id}`, png: path.join(gallery, `${skin}-${kind}-${id}${content === 'sample' ? '' : '-' + content}.png`), ready: kind, gallery: true });
+    for (const n of (kind === 'comparison' ? counts : [null])) {
+      jobs.push({ url: pathToFileURL(tpl).href + `#${kind}&skin=${skin}&c=${content}${n ? '&n=' + n : ''}&l=${id}`,
+        png: path.join(gallery, `${skin}-${kind}-${id}${n ? '-n' + n : ''}${content === 'sample' ? '' : '-' + content}.png`), ready: kind, gallery: true });
+    }
   }
 } else {
   if (!pos.length || pos.length % 2) die('give pairs: <card.html> <out.png>');

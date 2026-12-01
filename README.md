@@ -1,7 +1,8 @@
 # REA Viral
 
 **Reverse engineer what goes viral: what worked for an account and what did not, why a post blew up, which formats
-and hooks work now in a niche, and how to make the format yourself.**
+and hooks work now in a niche, and how to make the format yourself. Plus fair, sourced comparisons of anything, made
+into versus and comparison post cards.**
 
 REA Viral is an agent skill: written instructions plus small Python scripts that an AI agent follows. You ask your
 agent a question about social media content; it reads public posts with whatever reading tools it has, measures each
@@ -9,7 +10,7 @@ post against its own creator's usual, watches the videos that matter, and hands 
 plus the files behind it. YouTube Shorts, TikTok, Instagram, X, Threads and LinkedIn. It never asks you for a key or a
 password, and it posts nothing.
 
-## Four ways in
+## Five ways in
 
 There is no menu. The skill picks the way from what you wrote; when it cannot tell, it asks one line, an account
 first.
@@ -20,6 +21,7 @@ first.
 | **A post**: one link | Why this one worked against its own creator's usual | The **Post report**: the post beside its creator's usual (from how many posts), what in it sits under that usual, its words taken apart, whether the creator repeats the format and whether it lifts each time, its recipe |
 | **A niche**: a few words or tags, a list of accounts, or "what works now in X" (or "is `<topic>` still worth posting?") | Which video formats and hooks work now across many creators, or whether a rising topic is still worth posting | The **Niche report**: the formats of the niche (each by how many creators use it and how far it lifts them, rising or fading), which fade, a gallery of the formats with the posts that prove each, the posts that beat their own creator's usual, the hooks the winning posts open with, who to watch, a recipe per format — plus an optional **Topic check** verdict (48h saturation, 6h momentum, lateness, `TOPIC.md`, and `r6` card) |
 | **Words only**: "how do they write", "what hooks work in X", or a draft | How an account or a niche writes | A voice sheet or the niche's hooks; drafts in that voice, each checked; your own draft checked against general craft |
+| **A comparison**: "X vs Y", "compare A, B and C", "which is cheapest": prices, plans, GPU rental, tools, models, a company's numbers, or accounts | Which is best on the measure that answers the question, by how much, and what else differs | `COMPARE.md` (the table, the ranking, every value's source and the day it was read) and a post card: **versus** for 2 items (`v1`–`v4`), **comparison** for 3 to 6 (`m1`–`m4`) |
 
 ## What comes out
 
@@ -33,7 +35,9 @@ Each run writes a folder `rea-viral/<the run>/` beside your own files:
   each answer is, the detail). Growth mode ("REA Viral: why is @handle growing") adds `GROWTH.md`, a "Why it grows"
   block with mechanisms, what doesn't move, what to copy, a ready-to-paste reply draft, and `post-card.png`.
 - **`post-card.png` and `post-card.html`** (`post_card.py`): a 1080 × 1350 shareable card for every report type
-  (**22 layouts across 9 report types × 7 styles**).
+  (**30 layouts across 11 report types × 7 styles**).
+- **A comparison** writes `compare.json` (every value with its source), `compare_result.json` and `COMPARE.md` (the
+  numbers, the ranking, the facts a verdict may use, the sources) in `rea-viral/compare-<slug>/`.
 - **The data files** the numbers come from (`analysis.json`, `radar.json`, `trends.json`, `writing.json`, …), a recipe
   per format (`formats/<id>.md`), and the voice sheet or the niche's hooks.
 - **The planner files**: `report_record.json` (the report's record), `brief.json` (its short view: the answer, a few
@@ -92,17 +96,19 @@ In a chat app that takes skills as uploads, zip the `skill` folder and upload th
 ## Post cards (1080 × 1350)
 
 Turn any REA Viral run — growth teardown, niche report, topic check, post review, format recipe, plain account run,
-draft check, voice sheet, comment playbook, or head-to-head comparison — into a shareable 4:5 PNG card for X, Threads
-and Instagram: **22 layouts across 9 report types** (`t1`–`t5`, `r1`–`r6`, `p1`–`p3`, `f1`–`f2`, `a1`–`a2`, `d1`, `w1`,
-`c1`, `x1`) in **7 styles** (`cobalt` default, `redword`, `night`, `holo`, `paper`, `warm`, `glass`), with real numbers
+draft check, voice sheet, comment playbook, compare two, or a comparison of any data — into a shareable 4:5 PNG card for
+X, Threads and Instagram: **30 layouts across 11 report types** (`t1`–`t5`, `r1`–`r6`, `p1`–`p3`, `f1`–`f2`, `a1`–`a2`,
+`d1`, `w1`, `c1`, `x1`, versus `v1`–`v4`, comparison `m1`–`m4` for 3 to 6 items) in **7 styles** (`cobalt` default, `redword`, `night`, `holo`, `paper`, `warm`, `glass`), with real numbers
 filled from the run's files, verbatim quote checks, and automatic text fitting.
 
-- **Interactive design lab (all 22 layouts × 7 styles):**
+- **Interactive design lab (all 30 layouts × 7 styles; opens on the versus and comparison cards at 3, 4, 5 and 6 items):**
   [Open live preview](https://raw.githack.com/wpsoul/rea-viral/main/skill/templates/post/card.html) ·
   local file: [skill/templates/post/card.html](skill/templates/post/card.html) (double-click to preview offline; fonts
   and icons are bundled inside).
 - **Generate from a run:** `python3 skill/scripts/post_card.py <run folder> --layout t1 --skin cobalt` (details in
-  [skill/references/post.md](skill/references/post.md)).
+  [skill/references/post.md](skill/references/post.md)). A comparison: `python3 skill/scripts/compare.py <folder>`, then
+  `post_card.py <folder>` (versus with `--pick a,b`, comparison with `--top N`; the method in
+  [skill/references/compare.md](skill/references/compare.md)).
 
 ## What it needs
 
@@ -163,15 +169,16 @@ skill/SKILL.md          the map: pick the way in, the rules, the shared steps (s
 skill/references/       account-run, post-run, niche (incl. Topic check), writing (hooks and words only), data shape,
                         connections, numbers, deep read, comments, radar (one account's Format map, the formats of a
                         niche), hand-over (the reports, what did not work, the planner files), growth (why an account
-                        grows + post-card.png), post (1080 × 1350 post cards: 22 layouts × 7 styles), remake, watch
+                        grows + post-card.png), compare (a comparison: sourced values, versus and comparison cards), post
+                        (1080 × 1350 post cards: 30 layouts × 7 styles), remake, watch
 skill/scripts/          validate, analyze, post_probe, trends, topic_check, video_probe, covers_sheet, comment_tactics,
-                        text_probe, draft_check, formats_check, radar, growth, post_card, render_card.mjs, build_report
+                        text_probe, draft_check, formats_check, radar, growth, compare, post_card, render_card.mjs, build_report
                         (+ report_post, report_niche, page_kit, brief, hand_over), ledger, watch, render_page.mjs,
                         remake_check, check_app, readers/ytdlp_reader, readers/x_windows
 skill/data/             writing-words.json and growth-words.json: the word lists (English today; files to extend and
                         translate)
 skill/templates/        basic-format.html (Basic page to start from), post/card.html (+ bundled OFL fonts and glass
-                        icons: 22 post card layouts × 7 styles, also an interactive preview lab)
+                        icons: 30 post card layouts × 7 styles, also an interactive preview lab)
 tests/                  the test suite and its made-up data
 OVERVIEW.md             the two-minute read
 ```
@@ -193,6 +200,19 @@ With the GreenLight Pulse connector's source at hand, `PULSE_MODEL=<its model.mj
 record against the connector's own model; without it that part says it is skipped.
 
 ## Status
+
+0.6.0 (2026-12-01): **a comparison, the fifth way in** (`skill/references/compare.md`, `compare.py`): 2 to 6 things on
+the same measures, any data, not only social accounts (prices, plans, GPU rental, tools, models, a company's numbers;
+accounts through `--from-runs`). The method: one question that sets the unit, like-for-like items with unique names,
+the conditions written down, which way each measure wins, every value read on the item's own page with the day and the
+exact line seen, empty said as empty. The script converts units, derives measures, finds the best of each row (ties
+within 1 %, one value alone beats nobody, a value that is not like for like is marked † and never wins, a vendor's own
+figure is marked *), ranks, counts the rows won, flags old sources, and writes `COMPARE.md` with the sources.
+**8 new post-card layouts in the 7 styles**: versus `v1` Tale of the tape, `v2` Tug of war, `v3` The duel, `v4`
+Scoreboard; comparison `m1` Ranked bars, `m2` Table, `m3` Tiles, `m4` Podium, each fitting 3 to 6 items (a new grow
+step fills the card when there are few). The lab opens on them; its sample is a real run: six RTX 4090 rental offers
+read on 2026-12-01 on each provider's own pricing page (`tests/fixtures/compare-gpu-rtx4090`). New tests:
+`tests/test_compare.py`.
 
 0.5.1 (2026-11-26): **Niche Topic Check workflow, 22 post-card templates (9 report types × 7 styles), and 12 field bug
 fixes**:

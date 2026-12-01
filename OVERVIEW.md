@@ -7,7 +7,7 @@ content; it reads public posts, measures them, watches the videos that matter, a
 a browser, plus the files behind it. It works with whatever reading tools your agent already has, and it never asks
 you for a password or a key.
 
-## Four ways in
+## Five ways in
 
 You do not pick from a menu. The skill picks the way from what you wrote.
 
@@ -16,7 +16,7 @@ You do not pick from a menu. The skill picks the way from what you wrote.
    growing" for **growth mode** on top: the 3 to 5 things that drive the growth (posting pace, questions to a named
    crowd, who reposts, replies, speed), each with an example and real numbers, what doesn't move, what to copy, and a
    reply you can paste (`GROWTH.md`). You can also turn any run into a 1080 × 1350 post picture (`post_card.py`,
-   22 layouts across 9 report types × 7 styles).
+   30 layouts across 11 report types × 7 styles).
 2. **One post** (a link). It says why that post did better than the creator usually does, what in it did not, and
    whether the creator repeats the trick.
 3. **A niche** ("what works now in AI video editing?", or "is `<topic>` still worth posting?"). It finds posts of the
@@ -25,6 +25,11 @@ You do not pick from a menu. The skill picks the way from what you wrote.
    open or already saturated.
 4. **Words only** ("how do they write?", or your own draft). It measures how posts open and are written, and checks
    drafts.
+5. **A comparison** ("X vs Y", "compare these 4 GPU clouds", "which plan is cheapest"). Any data, not only social
+   media: prices, plans, tools, models, a company's numbers, or accounts. It writes down the one question and what was
+   held equal, reads each value on the item's own page with the day and the exact line seen, lets a script find the
+   best of each row and how far the others are from it, and makes a post card: **versus** for 2 (4 layouts) or
+   **comparison** for 3 to 6 (4 layouts).
 
 ## What comes out of each: a report
 
@@ -34,6 +39,7 @@ You do not pick from a menu. The skill picks the way from what you wrote.
 | One post | The **Post report**: how far it beat the creator's usual, why (from watching it), what in it sits under the creator's usual, its words beside the creator's usual, whether the creator repeats it, its recipe; one short page |
 | A niche | The **Niche report**: the formats of the niche, each placed by how many creators use it and how much it lifts them, rising or fading this month; what did not work; a gallery with the posts that prove each format; the posts that beat their own creator's usual; the opening lines of the winning posts; who to watch; a recipe for each format |
 | Words only | A voice sheet or the niche's hooks, and drafts that pass a check (or your own draft checked for general craft) |
+| A comparison | `COMPARE.md` (the table, the ranking, every value's source and the day it was read) and a versus or comparison post card |
 
 Each report is **one file**: you can send it, keep it, or open it from a download, and its pictures come with it
 (small copies, each linked to the original post). If you use a planner that keeps reports, such as [GreenLight Pulse](https://greenlightdash.pro/),

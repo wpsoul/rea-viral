@@ -1,0 +1,45 @@
+{
+  "schema": "rea-viral/compare@1",
+  "question": "Which of these AI video creators gets the most out of each post?",
+  "subject": "6 AI video creators on Instagram",
+  "conditions": "MADE-UP accounts for the fit test: each account's own posts, Sep 1 – Nov 28, 2026; a hit = a post at 2× or more of that account's own usual",
+  "as_of": "2026-11-28",
+  "item_word": "Account",
+  "main": "hit_rate",
+  "metrics": [
+    {"id": "hit_rate", "label": "Hit rate", "unit": "posts at 2× their own usual", "format": "percent", "better": "higher"},
+    {"id": "median", "label": "Median views", "unit": "a post in the window", "format": "compact", "better": "higher"},
+    {"id": "per_follower", "label": "Views per follower", "unit": "median post", "format": "number", "better": "higher"},
+    {"id": "best_format", "label": "Best format", "unit": "vs their own usual", "format": "x", "better": "higher"},
+    {"id": "followers", "label": "Followers", "format": "compact", "better": "none"},
+    {"id": "per_week", "label": "Posts a week", "format": "number", "better": "none"}
+  ],
+  "items": [
+    {"id": "longhandle", "name": "@the_very_long_creator_handle", "sub": "Instagram · 312 posts scored",
+     "values": {"hit_rate": {"v": 31, "source": "a1"}, "median": {"v": 98100, "source": "a1"}, "per_follower": {"v": 0.08, "source": "a1"},
+                "best_format": {"v": 12.4, "source": "a1"}, "followers": {"v": 1200000, "source": "a1"}, "per_week": {"v": 9.8, "source": "a1"}}},
+    {"id": "alexandra", "name": "@alexandra.montgomery.fitzgerald", "sub": "Instagram · 204 posts scored",
+     "values": {"hit_rate": {"v": 27, "source": "a2"}, "median": {"v": 41000, "source": "a2"}, "per_follower": {"v": 0.21, "source": "a2"},
+                "best_format": {"v": 4.3, "source": "a2"}, "followers": {"v": 196000, "source": "a2"}, "per_week": {"v": 6.1, "source": "a2"}}},
+    {"id": "studio_k", "name": "@studio_k", "sub": "Instagram · 84 posts scored",
+     "values": {"hit_rate": {"v": 19, "source": "a3"}, "median": {"v": 12400, "source": "a3"}, "per_follower": {"v": 0.5, "source": "a3"},
+                "best_format": {"v": 3.4, "source": "a3"}, "followers": {"v": 24800, "source": "a3"}, "per_week": {"v": 6.4, "source": "a3"}}},
+    {"id": "motion_kai", "name": "@motion_kai", "sub": "Instagram · 61 posts scored",
+     "values": {"hit_rate": {"v": 16, "source": "a4"}, "median": {"v": 6200, "source": "a4"}, "per_follower": {"v": 0.7, "source": "a4"},
+                "best_format": {"v": 2.6, "source": "a4"}, "followers": {"v": 8900, "source": "a4"}, "per_week": {"v": 4.2, "source": "a4"}}},
+    {"id": "indie_lab", "name": "@indie_lab", "sub": "Instagram · 40 posts scored",
+     "values": {"hit_rate": {"v": 11, "source": "a5"}, "median": {"v": 2900, "source": "a5"}, "per_follower": {"v": 0.69, "source": "a5"},
+                "best_format": {"v": 1.9, "source": "a5"}, "followers": {"v": 4200, "source": "a5"}, "per_week": {"v": 3.0, "source": "a5"}}},
+    {"id": "clip_forge", "name": "@clip_forge_and_friends_weekly", "sub": "Instagram · 118 posts scored",
+     "values": {"hit_rate": {"v": 8, "source": "a6"}, "median": {"v": 1100, "source": "a6"}, "per_follower": {"v": 0.52, "source": "a6"},
+                "best_format": {"v": 1.4, "source": "a6"}, "followers": {"v": 2100, "source": "a6"}, "per_week": {"v": 11.5, "source": "a6"}}}
+  ],
+  "sources": [
+    {"id": "a1", "kind": "measured", "file": "accounts/longhandle/analysis.json", "read": "2026-11-28", "note": "made-up"},
+    {"id": "a2", "kind": "measured", "file": "accounts/alexandra/analysis.json", "read": "2026-11-28", "note": "made-up"},
+    {"id": "a3", "kind": "measured", "file": "accounts/studio_k/analysis.json", "read": "2026-11-28", "note": "made-up"},
+    {"id": "a4", "kind": "measured", "file": "accounts/motion_kai/analysis.json", "read": "2026-11-28", "note": "made-up"},
+    {"id": "a5", "kind": "measured", "file": "accounts/indie_lab/analysis.json", "read": "2026-11-28", "note": "made-up"},
+    {"id": "a6", "kind": "measured", "file": "accounts/clip_forge/analysis.json", "read": "2026-11-28", "note": "made-up"}
+  ]
+}

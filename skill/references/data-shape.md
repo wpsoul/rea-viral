@@ -401,6 +401,14 @@ Header: `post_id,url,network,author,author_followers,published_at,views,likes,co
 (`rea-viral/topic-check@1`: `status`, `topic`, `read_at`, `sampled`, `sample_note`, `sample_sizes`, `saturation`,
 `momentum`, `lateness`, `verdict`, `posts`) and `TOPIC.md`.
 
+## A comparison run (0.6.0)
+
+`rea-viral/compare-<slug>/compare.json` (`rea-viral/compare@1`): the question, the conditions, the measures, 2 to 6
+items with one value per measure, each value's source with the day read. Its full shape, the rules it is checked
+against and an example: `references/compare.md`. `compare.py` writes `compare_result.json`
+(`rea-viral/compare-result@1`: every value formatted, the best of each row, ties, gaps, ranks, rows won, the facts a
+verdict may use) and `COMPARE.md`; `post_card.py` reads `compare.json` itself and computes the items on each card again.
+
 ## The scripts' outputs
 
 `covers_sheet.json` (the sheets and, per tile, its sheet, post, ratio, and `cover` read or not read with `why`),

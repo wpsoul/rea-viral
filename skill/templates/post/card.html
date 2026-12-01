@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REA Viral post card</title>
-<!-- REA Viral post card: 22 layouts across 9 report types (t1-t5, r1-r6, p1-p3, f1-f2, a1-a2, d1, w1, c1, x1) x 7 styles, 1080 x 1350.
+<!-- REA Viral post card: 30 layouts across 11 report types (t1-t5, r1-r6, p1-p3, f1-f2, a1-a2, d1, w1, c1, x1, versus v1-v4,
+     comparison m1-m4) x 7 styles, 1080 x 1350.
      Opened as it is: interactive design lab & gallery of every layout in every style with sample, long-text, and few-item data.
      Filled by scripts/post_card.py: ONE card from a run's numbers, its fonts and icon inside (opens anywhere), rendered
      to PNG by scripts/render_card.mjs. Fonts: Poppins, Inter Tight, Archivo, Red Hat Display (SIL OFL 1.1, fonts/OFL.txt).
@@ -71,9 +72,11 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
 .t4 .ico{width:270px;right:-20px;top:30px;transform:rotate(6deg)}
 .t5 .ico,.r3 .ico{width:280px;right:-10px;top:24px;transform:rotate(-6deg)}
 .r1 .ico,.r2 .ico,.r4 .ico,.r5 .ico{width:230px;right:-24px;top:28px;transform:rotate(-8deg)}
-.p1 .ico,.p2 .ico,.p3 .ico,.f1 .ico,.f2 .ico,.a2 .ico,.d1 .ico,.w1 .ico,.c1 .ico,.x1 .ico,.r6 .ico{width:190px;right:-12px;top:24px;transform:rotate(-8deg)}
+.p1 .ico,.p2 .ico,.p3 .ico,.f1 .ico,.f2 .ico,.a2 .ico,.d1 .ico,.w1 .ico,.c1 .ico,.x1 .ico,.r6 .ico,
+.v1 .ico,.v2 .ico,.v3 .ico,.v4 .ico,.m1 .ico,.m2 .ico,.m3 .ico,.m4 .ico{width:190px;right:-12px;top:24px;transform:rotate(-8deg)}
 .r1 .h,.r2 .h,.r3 .h,.r4 .h,.r5 .h{font-size:58px;max-width:760px}
-.r6 .h,.p1 .h,.p2 .h,.p3 .h,.f1 .h,.f2 .h,.a1 .h,.a2 .h,.d1 .h,.w1 .h,.c1 .h,.x1 .h{font-size:58px;max-width:720px}
+.r6 .h,.p1 .h,.p2 .h,.p3 .h,.f1 .h,.f2 .h,.a1 .h,.a2 .h,.d1 .h,.w1 .h,.c1 .h,.x1 .h,
+.v1 .h,.v2 .h,.v3 .h,.v4 .h,.m1 .h,.m2 .h,.m3 .h,.m4 .h{font-size:58px;max-width:720px}
 .sk-holo .h,.sk-paper .h,.sk-warm .h,.sk-glass .h{max-width:none}
 .r3 .ico{width:230px}
 .r5 .row{height:92px!important}
@@ -424,6 +427,199 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
 .r6 .r6-row .v{font:var(--b-w) 24px/1 var(--ff);color:var(--acc2);white-space:nowrap}
 .r6 .r6-row .fl{font:var(--b-w) 14px/1 var(--ff);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(var(--bad-rgb),.16);color:var(--red);white-space:nowrap}
 
+/* ================================================================ 0.6.0 VERSUS (2 items, v1-v4) + COMPARISON (3-6 items, m1-m4) */
+.v-tag{display:inline-flex;align-items:center;font:var(--b-w) 14px/1 var(--ff);letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border-radius:999px;background:rgba(var(--acc-rgb),.24);border:1.5px solid rgba(var(--acc2-rgb),.5);color:var(--acc2);white-space:nowrap;flex:none}
+.vs-disc{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:var(--b-w) 40px/1 var(--ff);letter-spacing:-.02em;color:#fff;flex:none;z-index:3;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));box-shadow:0 0 0 10px rgba(var(--card-rgb),.92),0 24px 50px -12px rgba(var(--acc-rgb),.75)}
+.vs-rule{font:var(--b-w) 15px/1 var(--ff);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* V1 Tale of the tape: two corners + VS disc, the measures down the middle */
+.v1 .v1-face{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;position:relative}
+.v1 .v1-side{border-radius:30px;padding:28px 30px 28px;background:var(--card);border:1.5px solid var(--line);min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.v1 .v1-side.b{align-items:flex-end;text-align:right}
+.v1 .v1-side.win{background:linear-gradient(150deg,rgba(var(--acc-rgb),.5),rgba(var(--acc-rgb),.14));border-color:rgba(var(--acc2-rgb),.62)}
+.v1 .v1-side .v-tag{margin-bottom:16px}
+.v1 .v1-side .nm{font:var(--b-w) 36px/1.1 var(--ff);letter-spacing:-.015em;max-width:100%;overflow-wrap:anywhere}
+.v1 .v1-side .sb{font:400 19px/1.3 var(--ff);color:var(--muted);margin-top:6px}
+.v1 .v1-side .hn{font:var(--b-w) 96px/.95 var(--ff);letter-spacing:-.045em;margin-top:auto;padding-top:calc(26px + 2 * var(--fx,0px))}
+.v1 .v1-side.lose .hn{color:var(--soft)}
+.v1 .v1-side .hu{font:500 19px/1.25 var(--ff);color:var(--muted);margin-top:8px}
+.v1 .v1-face .vs-disc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.v1 .v1-rows{margin-top:28px}
+.v1 .v1-r{display:grid;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);align-items:center;gap:16px;padding:calc(20px + var(--fx,0px)) 0;border-top:1px solid var(--line)}
+.v1 .v1-r:last-child{border-bottom:1px solid var(--line)}
+.v1 .v1-r .va,.v1 .v1-r .vb{font:var(--b-w) 32px/1.15 var(--ff);letter-spacing:-.015em;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.v1 .v1-r .vb{text-align:right}
+.v1 .v1-r .w,.v1 .v1-r .t{color:var(--ink)}
+.v1 .v1-r .va.w::after,.v1 .v1-r .vb.w::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 5px rgba(var(--acc-rgb),.25);vertical-align:middle;margin:0 14px 4px}
+.v1 .v1-r .lab{text-align:center;font:var(--b-w) 16px/1.25 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.v1 .v1-r .lab small{display:block;font:500 16px/1.25 var(--ff);letter-spacing:.02em;text-transform:none;color:var(--muted);margin-top:5px}
+.v1 .v1-r .lab i,.v4 .v4-r .k i{font-style:normal;color:var(--warn)}
+
+/* V2 Tug of war: every measure a bar split between the two, the winner's part lit */
+.v2 .v2-head{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.v2 .v2-nm{font:var(--b-w) 38px/1.1 var(--ff);letter-spacing:-.015em;min-width:0;overflow-wrap:anywhere;color:var(--soft)}
+.v2 .v2-nm.w{color:var(--ink)}
+.v2 .v2-nm.b{text-align:right}
+.v2 .v2-nm small{display:block;font:400 19px/1.3 var(--ff);color:var(--muted);margin-top:6px;letter-spacing:0}
+.v2 .v2-score{text-align:center;white-space:nowrap}
+.v2 .v2-score .dg{display:flex;align-items:center;justify-content:center;gap:14px;font:var(--b-w) 84px/1 var(--ff);letter-spacing:-.04em}
+.v2 .v2-score .dg b{font-weight:var(--b-w);color:rgba(var(--ink-rgb),.38)}
+.v2 .v2-score .dg b.t,.v4 .v4-dg b.t{color:var(--ink)}
+.v2 .v2-score .dg b.w{background:linear-gradient(180deg,var(--grad-a) 30%,var(--grad-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.v2 .v2-score .dg span{font-size:52px;color:var(--muted)}
+.v2 .v2-score small{display:block;margin-top:10px}
+.v2 .v2-r{padding:calc(22px + var(--fx,0px)) 0 calc(20px + var(--fx,0px));border-bottom:1px solid rgba(var(--line-rgb),.12)}
+.v2 .v2-k{text-align:center;font:var(--b-w) 16px/1 var(--ff);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:13px}
+.v2 .v2-k small{font:500 16px/1 var(--ff);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.v2 .v2-k i{font-style:normal;color:var(--warn)}
+.v2 .v2-bar{position:relative;display:flex;gap:6px;height:60px}
+.v2 .v2-a,.v2 .v2-b{display:flex;align-items:center;min-width:0;font:var(--b-w) 27px/1 var(--ff);letter-spacing:-.01em;padding:0 22px;white-space:nowrap;background:rgba(var(--line-rgb),.13);color:var(--soft)}
+.v2 .v2-a{border-radius:16px 6px 6px 16px}
+.v2 .v2-b{justify-content:flex-end;border-radius:6px 16px 16px 6px}
+.v2 .v2-a.w{background:linear-gradient(90deg,var(--acc2),var(--acc));color:#fff}
+.v2 .v2-b.w{background:linear-gradient(270deg,var(--acc2),var(--acc));color:#fff}
+.v2 .v2-bar::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:2px;margin-left:-1px;background:rgba(var(--ink-rgb),.55);border-radius:2px}
+
+/* V3 The duel: two halves, a giant number each, the VS disc on the seam */
+.v3 .v3-wrap{margin-top:30px;display:flex;flex-direction:column;align-items:stretch}
+.v3 .v3-half{border-radius:32px;padding:30px 36px 32px;background:var(--card);border:1.5px solid var(--line);min-width:0}
+.v3 .v3-half.win{background:linear-gradient(140deg,rgba(var(--acc-rgb),.55),rgba(var(--acc-rgb),.16));border-color:rgba(var(--acc2-rgb),.62)}
+.v3 .v3-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.v3 .v3-top .nm{font:var(--b-w) 36px/1.1 var(--ff);letter-spacing:-.015em;min-width:0;overflow-wrap:anywhere}
+.v3 .v3-top .nm small{display:block;font:400 19px/1.3 var(--ff);color:var(--muted);margin-top:6px;letter-spacing:0}
+.v3 .v3-mid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-top:calc(18px + var(--fx,0px))}
+.v3 .v3-mid .hn{font:var(--b-w) 140px/.9 var(--ff);letter-spacing:-.055em}
+.v3 .v3-half.win .hn{background:linear-gradient(180deg,var(--grad-a) 35%,var(--grad-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.v3 .v3-half.lose .hn{color:var(--soft)}
+.v3 .v3-mid .hu{font:500 20px/1.25 var(--ff);color:var(--muted);margin-top:12px}
+.v3 .v3-st{display:flex;flex-direction:column;gap:12px;min-width:250px;max-width:330px}
+.v3 .v3-st div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.v3 .v3-st div:last-child{border-bottom:0;padding-bottom:0}
+.v3 .v3-st span{font:500 18px/1.2 var(--ff);color:var(--muted)}
+.v3 .v3-st b{font:var(--b-w) 24px/1.1 var(--ff);color:var(--soft);white-space:nowrap}
+.v3 .v3-st .w b{color:var(--ink)}
+.v3 .v3-st .w b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc2);margin:0 10px 3px 0}
+.v3 .v3-wrap .vs-disc{margin:-40px auto;position:relative}
+.v3 .v3-wrap .v3-half:first-child{padding-bottom:50px}
+.v3 .v3-wrap .vs-disc+.v3-half{padding-top:86px}
+
+/* V4 Scoreboard: the rows each side won, then every row with its winner lit */
+.v4 .v4-board{margin-top:30px;border-radius:30px;padding:30px 34px 26px;background:var(--post);border:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 22px}
+.v4 .v4-team{min-width:0;font:var(--b-w) 32px/1.1 var(--ff);letter-spacing:-.015em;overflow-wrap:anywhere;color:var(--soft)}
+.v4 .v4-team.w{color:var(--ink)}
+.v4 .v4-team.b{text-align:right}
+.v4 .v4-team small{display:block;font:400 18px/1.3 var(--ff);color:var(--muted);margin-top:6px;letter-spacing:0}
+.v4 .v4-dg{display:flex;align-items:center;gap:16px;font:var(--b-w) 150px/.86 var(--ff);letter-spacing:-.05em}
+.v4 .v4-dg b{font-weight:var(--b-w);color:rgba(var(--ink-rgb),.3)}
+.v4 .v4-dg b.w{background:linear-gradient(180deg,var(--grad-a) 30%,var(--grad-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.v4 .v4-dg span{font-size:84px;color:var(--muted)}
+.v4 .v4-lbl{grid-column:1/-1;text-align:center}
+.v4 .v4-list{margin-top:20px}
+.v4 .v4-r{display:grid;grid-template-columns:minmax(0,1fr) 220px 220px;gap:14px;align-items:center;padding:calc(13px + var(--fx,0px)) 0;border-top:1px solid var(--line)}
+.v4 .v4-r:first-child{border-top:0}
+.v4 .v4-r.hd{padding:4px 0 10px!important}
+.v4 .v4-r.hd div{text-align:center;font:600 17px/1.2 var(--ff);color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.v4 .v4-r .k{font:500 24px/1.2 var(--ff);color:var(--ink);min-width:0}
+.v4 .v4-r .k small{display:block;font:400 17px/1.25 var(--ff);color:var(--muted);margin-top:3px}
+.v4 .v4-c{border-radius:16px;padding:15px 14px;text-align:center;font:var(--b-w) 25px/1.1 var(--ff);background:rgba(var(--line-rgb),.07);border:1.5px solid rgba(var(--line-rgb),.12);color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.v4 .v4-c.w{background:linear-gradient(120deg,rgba(var(--acc-rgb),.62),rgba(var(--acc-rgb),.3));border-color:rgba(var(--acc2-rgb),.65);color:var(--ink)}
+.v4 .v4-c.t{color:var(--ink);border-color:rgba(var(--warn-rgb),.5)}
+
+/* M1 Ranked bars: one measure, every item a bar from zero, the best lit */
+.m1 .m-hd,.m3 .m-hd{margin-top:30px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.m1 .m1-r{display:grid;grid-template-columns:72px minmax(0,1fr) 112px;gap:20px;align-items:center;padding:calc(var(--rp,18px) + var(--fx,0px)) 0;border-bottom:1px solid var(--line)}
+.m1 .m1-r .rk,.m4 .m4-r .rk{font:var(--b-w) var(--rk,44px)/1 var(--ff);letter-spacing:-.04em;background:linear-gradient(180deg,var(--grad-a) 25%,var(--grad-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.m1 .m1-r .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-width:0;margin-bottom:var(--nb,11px)}
+.m1 .m1-r .nm b{font:600 var(--nf,27px)/1.15 var(--ff);color:var(--ink);min-width:0;max-width:100%}
+.m1 .m1-r .nm span{font:400 18px/1.25 var(--ff);color:var(--muted);white-space:nowrap}
+.m1 .m1-r .tr{position:relative;height:var(--bh,42px);border-radius:12px;background:rgba(var(--line-rgb),.07)}
+.m1 .m1-r .bar{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:rgba(var(--line-rgb),.26);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;box-sizing:border-box;font:var(--b-w) var(--vf,25px)/1 var(--ff);color:var(--ink);white-space:nowrap}
+.m1 .m1-r .bar .o,.m1 .m1-r .tr>.o{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);color:var(--ink)}
+.m1 .m1-r .tr>.o{left:0;color:var(--muted)}
+.m1 .m1-r.best .bar{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.m1 .m1-r.best .bar .o{color:var(--acc2)}
+.m1 .m1-r .gp{text-align:right;font:var(--b-w) var(--gf,26px)/1 var(--ff);color:var(--soft);white-space:nowrap}
+.m1 .m1-r.best .gp{color:var(--acc2);font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+.L.m1[data-n="3"]{--rp:32px;--bh:64px;--rk:62px;--nf:34px;--vf:32px;--gf:34px;--nb:16px}
+.L.m1[data-n="4"]{--rp:26px;--bh:54px;--rk:54px;--nf:31px;--vf:29px;--gf:30px;--nb:14px}
+.L.m1[data-n="5"]{--rp:21px;--bh:46px;--rk:48px;--nf:28px;--vf:26px;--gf:27px;--nb:12px}
+.L.m1[data-n="6"]{--rp:15px;--bh:40px;--rk:42px;--nf:26px;--vf:24px;--gf:25px;--nb:10px}
+
+/* M2 Table: items down, measures across, the best of every column lit */
+.m2 .m2-t{margin-top:30px;border-radius:28px;background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.m2 .m2-r{display:grid;align-items:center;gap:14px;padding:calc(var(--rp,17px) + var(--fx,0px)) 26px;border-top:1px solid var(--line)}
+.m2 .m2-r.hd{border-top:0;padding:20px 26px 16px!important;background:rgba(var(--line-rgb),.05)}
+.m2 .m2-r.hd div{font:var(--b-w) 15px/1.25 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:center;min-width:0;overflow-wrap:anywhere}
+.m2 .m2-r.hd div:first-child{text-align:left}
+.m2 .m2-r.hd small{display:block;font:500 15px/1.25 var(--ff);letter-spacing:.02em;text-transform:none;color:var(--muted);margin-top:5px}
+.m2 .m2-r.top{background:linear-gradient(90deg,rgba(var(--acc-rgb),.26),rgba(var(--acc-rgb),.04))}
+.m2 .m2-r .nm{display:flex;align-items:center;gap:14px;min-width:0}
+.m2 .m2-r .nm .rk{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:var(--b-w) 19px/1 var(--ff);background:rgba(var(--line-rgb),.12);color:var(--soft)}
+.m2 .m2-r.top .nm .rk{background:linear-gradient(140deg,var(--acc),var(--acc2));color:#fff}
+.m2 .m2-r .nm>div{min-width:0}
+.m2 .m2-r .nm b{display:block;font:600 var(--nf,24px)/1.15 var(--ff);color:var(--ink)}
+.m2 .m2-r .nm span{display:block;font:400 17px/1.25 var(--ff);color:var(--muted);margin-top:3px}
+.m2 .m2-r .cell{text-align:center;font:600 var(--cf,24px)/1.15 var(--ff);color:var(--soft);min-width:0;overflow-wrap:anywhere}
+.m2 .m2-r .cell span{display:inline-block;padding:9px 12px;border-radius:12px}
+.m2 .m2-r .cell.best span{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;font-weight:var(--b-w)}
+.m2 .m2-r .cell.na{color:var(--muted)}
+.L.m2[data-n="3"]{--rp:32px;--nf:27px;--cf:28px}
+.L.m2[data-n="4"]{--rp:26px;--nf:26px;--cf:27px}
+.L.m2[data-n="5"]{--rp:21px;--nf:25px;--cf:25px}
+
+/* M3 Tiles: one tile each, the best one lit (3 = a row, 4 = 2 x 2, 5 = 3 + 2, 6 = 3 x 2) */
+.m3 .m3-g{margin-top:22px;display:grid;gap:16px}
+.m3 .m3-t{border-radius:26px;padding:24px 26px 24px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.m3 .m3-t.lead{background:linear-gradient(150deg,rgba(var(--acc-rgb),.56),rgba(var(--acc-rgb),.18));border-color:rgba(var(--acc2-rgb),.62)}
+.m3 .m3-t .tp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.m3 .m3-t .rk{font:var(--b-w) 22px/1 var(--ff);color:var(--muted)}
+.m3 .m3-t.lead .rk{color:var(--ink)}
+.m3 .m3-t .gp{font:var(--b-w) 20px/1 var(--ff);color:var(--soft);white-space:nowrap}
+.m3 .m3-t .nm{font:var(--b-w) var(--nf,27px)/1.15 var(--ff);letter-spacing:-.01em;margin-top:16px;overflow-wrap:anywhere}
+.m3 .m3-t .sb{font:400 17px/1.3 var(--ff);color:var(--muted);margin-top:4px}
+.m3 .m3-t .hn{font:var(--b-w) var(--hf,60px)/.95 var(--ff);letter-spacing:-.045em;margin-top:auto;padding-top:calc(20px + var(--fx,0px))}
+.m3 .m3-t .hu{font:500 17px/1.25 var(--ff);color:var(--muted);margin-top:6px}
+.m3 .m3-t .st{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.m3 .m3-t .st div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 17px/1.2 var(--ff);color:var(--muted)}
+.m3 .m3-t .st b{font:var(--b-w) 19px/1.2 var(--ff);color:var(--soft);white-space:nowrap}
+.m3 .m3-t .st .w b{color:var(--ink)}
+.m3 .m3-t .st .w b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc2);margin:0 8px 3px 0}
+.L.m3[data-n="3"]{--hf:76px;--nf:30px}
+.L.m3[data-n="4"]{--hf:72px;--nf:29px}
+.L.m3[data-n="5"]{--hf:56px;--nf:26px}
+.L.m3[data-n="6"]{--hf:52px;--nf:24px}
+
+/* M4 Podium: the top three on steps, the rest in a list below */
+.m4 .m4-pod{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.m4 .m4-p{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.m4 .m4-p .who{padding:0 6px 16px;min-width:0;max-width:100%}
+.m4 .m4-p .nm{font:var(--b-w) var(--nf,27px)/1.12 var(--ff);letter-spacing:-.01em;overflow-wrap:anywhere}
+.m4 .m4-p .sb{font:400 17px/1.3 var(--ff);color:var(--muted);margin-top:4px}
+.m4 .m4-p .hn{font:var(--b-w) var(--hf,54px)/1 var(--ff);letter-spacing:-.04em;margin-top:14px}
+.m4 .m4-p.p1 .hn{background:linear-gradient(180deg,var(--grad-a) 30%,var(--grad-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.m4 .m4-p .gp{font:600 18px/1.2 var(--ff);color:var(--soft);margin-top:6px}
+.m4 .m4-p.p1 .gp{color:var(--acc2);letter-spacing:.12em;text-transform:uppercase;font-size:16px}
+.m4 .m4-p .blk{width:100%;border-radius:24px 24px 10px 10px;background:rgba(var(--line-rgb),.1);border:1.5px solid var(--line);display:flex;justify-content:center;padding-top:20px;box-sizing:border-box}
+.m4 .m4-p .blk span{font:var(--b-w) var(--bf,96px)/1 var(--ff);letter-spacing:-.05em;color:rgba(var(--ink-rgb),.5)}
+.m4 .m4-p.p1 .blk{height:calc(var(--h1,220px) + var(--fx,0px));background:linear-gradient(180deg,rgba(var(--acc-rgb),.7),rgba(var(--acc-rgb),.16));border-color:rgba(var(--acc2-rgb),.6)}
+.m4 .m4-p.p1 .blk span{color:#fff}
+.m4 .m4-p.p2 .blk{height:calc(var(--h2,160px) + var(--fx,0px))}
+.m4 .m4-p.p3 .blk{height:calc(var(--h3,118px) + var(--fx,0px))}
+.m4 .m4-rest{margin-top:20px}
+.m4 .m4-r{display:grid;grid-template-columns:64px minmax(0,1fr) auto 104px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.m4 .m4-r:last-child{border-bottom:1px solid var(--line)}
+.m4 .m4-r .rk{--rk:36px}
+.m4 .m4-r .nm{min-width:0}
+.m4 .m4-r .nm b{font:600 25px/1.15 var(--ff);color:var(--ink);overflow-wrap:anywhere}
+.m4 .m4-r .nm span{font:400 17px/1.2 var(--ff);color:var(--muted);margin-left:10px;white-space:nowrap}
+.m4 .m4-r .v{font:var(--b-w) 28px/1 var(--ff);white-space:nowrap}
+.m4 .m4-r .gp{text-align:right;font:var(--b-w) 24px/1 var(--ff);color:var(--soft);white-space:nowrap}
+.L.m4[data-n="3"]{--h1:330px;--h2:250px;--h3:190px;--hf:64px;--nf:30px;--bf:128px}
+.L.m4[data-n="4"]{--h1:270px;--h2:200px;--h3:150px;--hf:58px;--nf:28px;--bf:112px}
+.L.m4[data-n="5"]{--h1:220px;--h2:165px;--h3:122px}
+.L.m4[data-n="6"]{--h1:180px;--h2:134px;--h3:100px;--hf:50px;--nf:25px;--bf:84px}
+
 /* ---------------------------------------------------------------- the other kept skins (same layouts, their own tokens) */
 .L.sk-redword{--ff:"Red Hat Display",sans-serif;--acc:#ff1f3d;--acc-rgb:255,31,61;--acc2:#ff5a6e;--acc2-rgb:255,90,110;--line-rgb:255,255,255;--card-rgb:24,20,22;
   --bad:#9aa1ac;--bad-rgb:154,161,172;--bad-hi:#d4d8de;--bad-lo:#6b717b;--warn:#f5b963;--warn-rgb:245,185,99;--good:#ff5a6e;--good-rgb:255,90,110;
@@ -515,13 +711,46 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
 .t2 .grid .c:last-child:nth-child(odd),.c1 .c1-grid .c1-card:last-child:nth-child(odd){grid-column:1/-1}
 .r1 .b.up span.o,.a2 .b.up span.o{position:absolute;left:calc(100% + 14px);color:var(--acc2)}
 .t1 .who>div:nth-child(2),.a1 .who>div:nth-child(2){min-width:0}
+
+/* versus + comparison on the light skins: solid cards, the winner as the skin draws a lead */
+.L.sk-paper .v1-side,.L.sk-paper .v3-half,.L.sk-paper .v4-board,.L.sk-paper .m2-t,.L.sk-paper .m3-t,
+.L.sk-warm .v1-side,.L.sk-warm .v3-half,.L.sk-warm .v4-board,.L.sk-warm .m2-t,.L.sk-warm .m3-t,
+.L.sk-glass .v1-side,.L.sk-glass .v3-half,.L.sk-glass .v4-board,.L.sk-glass .m2-t,.L.sk-glass .m3-t{background:var(--post);box-shadow:0 18px 40px -22px rgba(60,40,20,.28),0 2px 6px rgba(60,40,20,.06)}
+.L.sk-glass .v1-side,.L.sk-glass .v3-half,.L.sk-glass .v4-board,.L.sk-glass .m2-t,.L.sk-glass .m3-t{backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:0 30px 70px -34px rgba(0,0,0,.42),0 0 0 1px rgba(var(--ink-rgb),.04)}
+.L.sk-paper .v1-side.win,.L.sk-paper .v3-half.win{background:#ffffff;border:2.5px solid #0f0f10}
+.L.sk-paper .m3-t.lead,.L.sk-paper .m4-p.p1 .blk{background:#0f0f10;border-color:#0f0f10;color:#fff}
+.L.sk-paper .m3-t.lead .nm,.L.sk-paper .m3-t.lead .rk,.L.sk-paper .m3-t.lead .st .w b{color:#fff}
+.L.sk-paper .m3-t.lead .hn,.L.sk-paper .m3-t.lead .gp{color:#c4f05a}
+.L.sk-paper .m3-t.lead .sb,.L.sk-paper .m3-t.lead .hu,.L.sk-paper .m3-t.lead .st div,.L.sk-paper .m3-t.lead .st b{color:#d6d8d2}
+.L.sk-paper .m3-t.lead .st{border-color:rgba(255,255,255,.2)}
+.L.sk-paper .m3-t.lead .v-tag,.L.sk-paper .v-tag{background:#c4f05a;border-color:#0f0f10;color:#0f0f10}
+.L.sk-paper .m2-r.top{background:linear-gradient(90deg,rgba(196,240,90,.55),rgba(196,240,90,.08))}
+.L.sk-paper .m2-r .cell.best span{background:#0f0f10;color:#c4f05a}
+.L.sk-paper .m1-r.best .bar,.L.sk-paper .v2-a.w,.L.sk-paper .v2-b.w,.L.sk-paper .v4-c.w{background:#0f0f10;color:#fff;border-color:#0f0f10}
+.L.sk-paper .m1-r.best .bar .o,.L.sk-paper .m1-r.best .gp{color:#0f0f10}
+.L.sk-paper .vs-disc{background:#0f0f10;box-shadow:0 0 0 10px #f6f6f2,0 0 0 13px #0f0f10}
+.L.sk-warm .v1-side.win,.L.sk-warm .v3-half.win{background:rgba(232,97,60,.12);border:2px solid rgba(232,97,60,.6)}
+.L.sk-warm .m3-t.lead,.L.sk-glass .m3-t.lead{color:#fff}
+.L.sk-warm .m3-t.lead{background:linear-gradient(145deg,#e8613c,#c44724);border-color:#c44724}
+.L.sk-glass .m3-t.lead{background:linear-gradient(145deg,#2f6bff,#1848c4);border-color:#1848c4}
+.L.sk-warm .m3-t.lead *,.L.sk-glass .m3-t.lead *{color:#fff!important}
+.L.sk-warm .m3-t.lead .st,.L.sk-glass .m3-t.lead .st{border-color:rgba(255,255,255,.28)}
+.L.sk-warm .m3-t.lead .st .w b::before,.L.sk-glass .m3-t.lead .st .w b::before{background:#fff}
+.L.sk-warm .m3-t.lead .v-tag,.L.sk-glass .m3-t.lead .v-tag{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55)}
+.L.sk-glass .v1-side.win,.L.sk-glass .v3-half.win{background:rgba(255,255,255,.82);border:2px solid var(--acc)}
+.L.sk-warm .m4-p.p1 .blk{background:linear-gradient(180deg,#e8613c,#c44724);border-color:#c44724}
+.L.sk-glass .m4-p.p1 .blk{background:linear-gradient(180deg,#2f6bff,#1848c4);border-color:#1848c4}
+.L.sk-paper .m4-p .blk,.L.sk-warm .m4-p .blk,.L.sk-glass .m4-p .blk{background:var(--post);box-shadow:0 18px 40px -22px rgba(60,40,20,.22)}
+.L.sk-paper .m4-p.p1 .blk span,.L.sk-warm .m4-p.p1 .blk span,.L.sk-glass .m4-p.p1 .blk span{color:#fff}
+.L.sk-paper .v3-half.win .hn,.L.sk-paper .m4-p.p1 .hn{background:none;color:#0f0f10}
+.L.sk-paper .v1-face .vs-disc,.L.sk-paper .v3-wrap .vs-disc{color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><span class="t">REA Viral · post cards lab · 22 layouts × 7 styles · 1080 × 1350</span><div class="seg" id="kind"></div></div>
-  <div class="bar" style="border:0;padding-top:12px"><div class="seg" id="skin"></div><div class="seg" id="content"></div></div>
-  <p class="note">Every REA Viral report type in one lab: Growth teardown (<code>t1–t5</code>), Niche report &amp; Topic check (<code>r1–r6</code>), Post review (<code>p1–p3</code>), Format recipe (<code>f1–f2</code>), Account without growth (<code>a1–a2</code>), Draft check (<code>d1</code>), Writing / voice (<code>w1</code>), Comment tactics (<code>c1</code>), and Compare two (<code>x1</code>). Switch to <b>Long text (fit test)</b> or <b>Fewer items</b> to stress-test auto-fit. Click any card for full 1080×1350 size. Render from a run: <code>python3 scripts/post_card.py &lt;run folder&gt; --layout p1 --skin cobalt</code>.</p>
+  <div class="bar"><span class="t">REA Viral · post cards lab · 30 layouts × 7 styles · 1080 × 1350</span><div class="seg" id="kind"></div></div>
+  <div class="bar" style="border:0;padding-top:12px"><div class="seg" id="skin"></div><div class="seg" id="count"></div><div class="seg" id="content"></div></div>
+  <p class="note">Every REA Viral report type in one lab: Growth teardown (<code>t1–t5</code>), Niche report &amp; Topic check (<code>r1–r6</code>), Post review (<code>p1–p3</code>), Format recipe (<code>f1–f2</code>), Account without growth (<code>a1–a2</code>), Draft check (<code>d1</code>), Writing / voice (<code>w1</code>), Comment tactics (<code>c1</code>), Compare two (<code>x1</code>), and new in 0.6.0: <b>Versus</b> (<code>v1–v4</code>, 2 items) and <b>Comparison</b> (<code>m1–m4</code>, 3 to 6 items: the comparison tab has an item-count switch), from a comparison run of any data (<code>compare.py</code>, references/compare.md; the sample is real RTX 4090 rental prices read Dec 1, 2026). Switch to <b>Long text (fit test)</b> or <b>Fewer items</b> to stress-test auto-fit. Click any card for full 1080×1350 size. Render from a run: <code>python3 scripts/post_card.py &lt;run folder&gt; --layout p1 --skin cobalt</code>.</p>
   <div id="view"></div>
 </div>
 <div id="one"></div>
@@ -541,7 +770,9 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     writing: [['w1', 'Writing & voice']],
     comments: [['c1', 'Comment tactics']],
     compare: [['x1', 'Compare two']],
-    topic: [['r6', 'Topic check']]
+    topic: [['r6', 'Topic check']],
+    versus: [['v1', 'Tale of the tape'], ['v2', 'Tug of war'], ['v3', 'The duel'], ['v4', 'Scoreboard']],
+    comparison: [['m1', 'Ranked bars'], ['m2', 'Table'], ['m3', 'Tiles'], ['m4', 'Podium']]
   };
   var NEW_GALLERY = [
     ['post', 'p1', 'Post review · Proof post'],
@@ -563,7 +794,9 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     p1: 'bubble', p2: 'key', p3: 'arrow-up',
     f1: 'key', f2: 'king',
     a1: 'key', a2: 'arrow-up',
-    d1: 'bubble', w1: 'key', c1: 'bubble', x1: 'king'
+    d1: 'bubble', w1: 'key', c1: 'bubble', x1: 'king',
+    v1: 'king', v2: 'arrow-up', v3: 'king', v4: 'key',
+    m1: 'arrow-up', m2: 'key', m3: 'king', m4: 'king'
   };
   var RED = { key: 'cursor', king: 'cursor', 'arrow-up': 'arrow-up', bubble: 'bubble' };
   var NO_ICON = { holo: 1, paper: 1, warm: 1, glass: 1 };
@@ -1116,6 +1349,124 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     }
   };
 
+  // ---- versus (2 items, v1-v4) and comparison (3-6 items, m1-m4): every number and every "best" comes from compare.py
+  function badgeOf(d) { return d.badge ? '<span class="badge warn">' + d.badge + '</span>' : ''; }
+  function verdictOf(d) { return d.verdict && d.verdict.label ? '<div class="tip"><div class="n">' + (d.verdict.n || '→') + '</div><p>' + d.verdict.label + '</p></div>' : ''; }
+  function tieMark(r) { return r.w === 'tie' ? ' <i>· tie</i>' : ''; }
+  var V_BUILD = {
+    v1: function (d) {
+      var A = d.a || {}, B = d.b || {}, rows = (d.rows || []).filter(function (r) { return !r.main; }).slice(0, 5);
+      function side(s, cls) {
+        return '<div class="v1-side ' + cls + (s.win === true ? ' win' : (s.win === false ? ' lose' : '')) + '">' +
+          (s.tag ? '<span class="v-tag">' + s.tag + '</span>' : '') + '<div class="nm">' + s.name + '</div>' + el('div', 'sb', s.sub) +
+          '<div class="hn">' + s.n + '</div>' + el('div', 'hu', s.hl) + '</div>';
+      }
+      return head(d, badgeOf(d)) + el('p', 's', d.sub) +
+        '<div class="v1-face">' + side(A, 'a') + side(B, 'b') + '<div class="vs-disc">VS</div></div>' +
+        (rows.length ? '<div class="v1-rows">' + rows.map(function (r) {
+          return '<div class="v1-r"><div class="va' + (r.w === 'a' ? ' w' : (r.w === 'tie' ? ' t' : '')) + '">' + r.a + '</div>' +
+            '<div class="lab">' + r.k + tieMark(r) + el('small', '', r.u) + '</div>' +
+            '<div class="vb' + (r.w === 'b' ? ' w' : (r.w === 'tie' ? ' t' : '')) + '">' + r.b + '</div></div>';
+        }).join('') + '</div>' : '') + verdictOf(d);
+    },
+    v2: function (d) {
+      var A = d.a || {}, B = d.b || {}, sc = d.score || {}, rows = (d.rows || []).filter(function (r) { return r.s !== null && r.s !== undefined; }).slice(0, 5);
+      return head(d, badgeOf(d)) + el('p', 's', d.sub) +
+        '<div class="v2-head"><div class="v2-nm a' + (sc.a > sc.b ? ' w' : '') + '">' + A.name + el('small', '', A.sub) + '</div>' +
+        '<div class="v2-score"><div class="dg"><b class="' + (sc.a > sc.b ? 'w' : (sc.a === sc.b ? 't' : '')) + '">' + sc.a + '</b><span>:</span><b class="' + (sc.b > sc.a ? 'w' : (sc.a === sc.b ? 't' : '')) + '">' + sc.b + '</b></div>' +
+        '<small class="vs-rule">' + (sc.label || 'rows won') + '</small></div>' +
+        '<div class="v2-nm b' + (sc.b > sc.a ? ' w' : '') + '">' + B.name + el('small', '', B.sub) + '</div></div>' +
+        '<div class="v2-rows">' + rows.map(function (r) {
+          var s = Math.max(0.2, Math.min(0.8, r.s));
+          return '<div class="v2-r"><div class="v2-k">' + r.k + (r.u ? ' <small>· ' + r.u + '</small>' : '') + tieMark(r) + '</div><div class="v2-bar">' +
+            '<div class="v2-a' + (r.w === 'a' ? ' w' : '') + '" style="width:' + (s * 100).toFixed(1) + '%">' + r.a + '</div>' +
+            '<div class="v2-b' + (r.w === 'b' ? ' w' : '') + '" style="width:' + ((1 - s) * 100).toFixed(1) + '%">' + r.b + '</div></div></div>';
+        }).join('') + '</div>' + verdictOf(d);
+    },
+    v3: function (d) {
+      var rows = (d.rows || []).filter(function (r) { return !r.main; }).slice(0, 3);
+      function half(s, side) {
+        return '<div class="v3-half' + (s.win === true ? ' win' : (s.win === false ? ' lose' : '')) + '"><div class="v3-top"><div class="nm">' + s.name + el('small', '', s.sub) + '</div>' +
+          (s.tag ? '<span class="v-tag">' + s.tag + '</span>' : '') + '</div>' +
+          '<div class="v3-mid"><div><div class="hn">' + s.n + '</div>' + el('div', 'hu', s.hl) + '</div>' +
+          (rows.length ? '<div class="v3-st">' + rows.map(function (r) {
+            return '<div class="' + (r.w === side ? 'w' : '') + '"><span>' + r.k + '</span><b>' + r[side] + '</b></div>';
+          }).join('') + '</div>' : '') + '</div></div>';
+      }
+      return head(d, badgeOf(d)) + '<div class="v3-wrap">' + half(d.a || {}, 'a') + '<div class="vs-disc">VS</div>' + half(d.b || {}, 'b') + '</div>' + verdictOf(d);
+    },
+    v4: function (d) {
+      var A = d.a || {}, B = d.b || {}, sc = d.score || {}, rows = (d.rows || []).slice(0, 6);
+      return head(d, badgeOf(d)) +
+        '<div class="v4-board"><div class="v4-team a' + (sc.a > sc.b ? ' w' : '') + '">' + A.name + el('small', '', A.sub) + '</div>' +
+        '<div class="v4-dg"><b class="' + (sc.a > sc.b ? 'w' : (sc.a === sc.b ? 't' : '')) + '">' + sc.a + '</b><span>:</span><b class="' + (sc.b > sc.a ? 'w' : (sc.a === sc.b ? 't' : '')) + '">' + sc.b + '</b></div>' +
+        '<div class="v4-team b' + (sc.b > sc.a ? ' w' : '') + '">' + B.name + el('small', '', B.sub) + '</div>' +
+        '<div class="v4-lbl vs-rule">' + (sc.label || 'rows won') + '</div></div>' +
+        '<div class="v4-list"><div class="v4-r hd"><div></div><div>' + (A.short || A.name) + '</div><div>' + (B.short || B.name) + '</div></div>' + rows.map(function (r) {
+          return '<div class="v4-r"><div class="k">' + r.k + tieMark(r) + el('small', '', r.u) + '</div>' +
+            '<div class="v4-c' + (r.w === 'a' ? ' w' : (r.w === 'tie' ? ' t' : '')) + '">' + r.a + '</div>' +
+            '<div class="v4-c' + (r.w === 'b' ? ' w' : (r.w === 'tie' ? ' t' : '')) + '">' + r.b + '</div></div>';
+        }).join('') + '</div>' + verdictOf(d);
+    }
+  };
+  function mainHead(d) {
+    var M = d.main || {};
+    return '<div class="m-hd"><span class="vs-rule">' + (d.item_word || 'Item') + '</span><span class="vs-rule">' +
+      [M.k, M.u, M.dir].filter(Boolean).join(' · ') + '</span></div>';
+  }
+  var M_BUILD = {
+    m1: function (d) {
+      var its = (d.items || []).slice(0, 6);
+      return head(d, badgeOf(d)) + el('p', 's', d.sub) + mainHead(d) + '<div class="m1-list">' + its.map(function (x) {
+        var w = Math.max(1.5, Math.min(100, Math.round((x.bar || 0) * 1000) / 10)), inside = w >= 38;
+        return '<div class="m1-r' + (x.best ? ' best' : '') + '"><div class="rk">' + pad2(x.rank) + '</div><div>' +
+          '<div class="nm"><b>' + x.name + '</b>' + el('span', '', x.sub) + '</div><div class="tr">' +
+          (x.na ? '<span class="o">' + x.n + '</span>' : '<div class="bar" style="width:' + w + '%">' + (inside ? x.n : '<span class="o">' + x.n + '</span>') + '</div>') +
+          '</div></div><div class="gp">' + (x.gap || '') + '</div></div>';
+      }).join('') + '</div>' + verdictOf(d);
+    },
+    m2: function (d) {
+      var cols = (d.cols || []).slice(0, 4), its = (d.items || []).slice(0, 6);
+      var gt = 'grid-template-columns:minmax(0,' + (cols.length > 3 ? '1.75' : '1.9') + 'fr) repeat(' + cols.length + ',minmax(0,1fr))';
+      return head(d, badgeOf(d)) + el('p', 's', d.sub) + '<div class="m2-t"><div class="m2-r hd" style="' + gt + '"><div>' + (d.item_word || 'Item') + '</div>' +
+        cols.map(function (c) { return '<div>' + c.k + el('small', '', [c.u, c.dir].filter(Boolean).join(' · ')) + '</div>'; }).join('') + '</div>' +
+        its.map(function (x) {
+          return '<div class="m2-r' + (x.best ? ' top' : '') + '" style="' + gt + '"><div class="nm"><span class="rk">' + x.rank + '</span><div><b>' + x.name + '</b>' + el('span', '', x.sub) + '</div></div>' +
+            (x.cells || []).slice(0, cols.length).map(function (c) {
+              return '<div class="cell' + (c.best ? ' best' : '') + (c.na ? ' na' : '') + '"><span>' + c.t + '</span></div>';
+            }).join('') + '</div>';
+        }).join('') + '</div>' + verdictOf(d);
+    },
+    m3: function (d) {
+      var its = (d.items || []).slice(0, 6), n = its.length, M = d.main || {};
+      var gc = n <= 3 ? Math.max(n, 2) : (n === 4 ? 2 : (n === 5 ? 6 : 3));
+      return head(d, badgeOf(d)) + el('p', 's', d.sub) + mainHead(d) +
+        '<div class="m3-g" style="grid-template-columns:repeat(' + gc + ',minmax(0,1fr))">' + its.map(function (x, i) {
+          var sp = n === 5 ? (i < 3 ? 2 : 3) : 1;
+          return '<div class="m3-t' + (x.best ? ' lead' : '') + '" style="grid-column:span ' + sp + '"><div class="tp"><span class="rk">#' + x.rank + '</span>' +
+            (x.tag ? '<span class="v-tag">' + x.tag + '</span>' : el('span', 'gp', x.gap)) + '</div>' +
+            '<div class="nm">' + x.name + '</div>' + el('div', 'sb', x.sub) + '<div class="hn">' + x.n + '</div>' + el('div', 'hu', M.u || M.k) +
+            ((x.stats || []).length ? '<div class="st">' + x.stats.slice(0, 2).map(function (s) {
+              return '<div class="' + (s.best ? 'w' : '') + '"><span>' + s.k + '</span><b>' + s.v + '</b></div>';
+            }).join('') + '</div>' : '') + '</div>';
+        }).join('') + '</div>' + verdictOf(d);
+    },
+    m4: function (d) {
+      var its = (d.items || []).slice(0, 6), top = its.slice(0, 3), rest = its.slice(3);
+      var spots = [[top[1], 'p2'], [top[0], 'p1'], [top[2], 'p3']];
+      return head(d, badgeOf(d)) + el('p', 's', d.sub) + '<div class="m4-pod">' + spots.map(function (sp) {
+        var x = sp[0];
+        if (!x) return '<div></div>';
+        return '<div class="m4-p ' + sp[1] + '"><div class="who"><div class="nm">' + x.name + '</div>' + el('div', 'sb', x.sub) +
+          '<div class="hn">' + x.n + '</div>' + el('div', 'gp', x.gap) + '</div><div class="blk"><span>' + x.rank + '</span></div></div>';
+      }).join('') + '</div>' +
+        (rest.length ? '<div class="m4-rest">' + rest.map(function (x) {
+          return '<div class="m4-r"><span class="rk">' + pad2(x.rank) + '</span><div class="nm"><b>' + x.name + '</b>' + el('span', '', x.sub) + '</div>' +
+            '<b class="v">' + x.n + '</b><span class="gp">' + (x.gap || '') + '</span></div>';
+        }).join('') + '</div>' : '') + verdictOf(d);
+    }
+  };
+
   function iconSrc(d) {
     if (d.icon !== undefined) return d.icon;
     var n = ICON[d.layout]; if (!n || NO_ICON[d.skin]) return null;
@@ -1143,12 +1494,18 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
       html = C_BUILD[id](d);
     } else if (d.type === 'compare') {
       html = X_BUILD[id](d);
+    } else if (d.type === 'versus') {
+      html = V_BUILD[id](d);
+    } else if (d.type === 'comparison') {
+      html = M_BUILD[id](d);
     } else {
       d.hero = at(d.hero, id); d.proof = at(d.proof, id);
       html = T[id](d, (d.items || []).map(function (it) { return at(it, id); }), at(d.miss, id));
     }
     var box = document.createElement('div'), src = iconSrc(d);
     box.className = 'L ' + id + ' sk-' + d.skin; box.setAttribute('data-l', id); box.setAttribute('data-skin', d.skin);
+    if (d.type === 'comparison') box.setAttribute('data-n', String((d.items || []).length));
+    if (d.type === 'versus') box.setAttribute('data-n', String((d.rows || []).length));
     box.innerHTML = '<div class="in">' + (src ? '<div class="ico"><img alt="" src="' + src + '"></div>' : '') + html + foot(d) + '</div>';
     return box;
   }
@@ -1191,6 +1548,32 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     m.wide.forEach(function (n) { problems.push('too wide even when shrunk: "' + n.textContent.replace(/\s+/g, ' ').trim().slice(0, 50) + '"'); });
     return { ok: !problems.length, zoom: z, gap: Math.round(m.gap), shrunk: shrunk.map(function (n) { return n.textContent.replace(/\s+/g, ' ').trim().slice(0, 50); }), problems: problems };
   }
+  // grow: the opposite of fit, for the versus and comparison layouts only. Spare height under the content goes into
+  // their row spacing, tile height or podium height (capped), so a card with 3 items or few rows is not top-heavy.
+  var GROW = {
+    m1: { slots: function (c) { return 2 * c.querySelectorAll('.m1-r').length; }, max: 40 },
+    m2: { slots: function (c) { return 2 * c.querySelectorAll('.m2-r:not(.hd)').length; }, max: 40 },
+    m3: { slots: function (c) { return c.querySelectorAll('.m3-t').length <= 3 ? 1 : 2; }, max: 300 },
+    m4: { slots: function () { return 1; }, max: 240 },
+    v1: { slots: function (c) { return 2 * c.querySelectorAll('.v1-r').length + 2; }, max: function (c) { return c.querySelectorAll('.v1-r').length > 2 ? 40 : 80; } },
+    v2: { slots: function (c) { return 2 * c.querySelectorAll('.v2-r').length; }, max: function (c) { return c.querySelectorAll('.v2-r').length > 3 ? 36 : 64; } },
+    v3: { slots: function () { return 2; }, max: 110 },
+    v4: { slots: function (c) { return 2 * c.querySelectorAll('.v4-r:not(.hd)').length; }, max: function (c) { return c.querySelectorAll('.v4-r:not(.hd)').length > 3 ? 30 : 60; } }
+  };
+  function grow(card, zoom) {
+    var g = GROW[card.getAttribute('data-l')], fx = 0, k, m, spare, max;
+    if (!g || zoom < 1) return 0;
+    max = typeof g.max === 'function' ? g.max(card) : g.max;
+    for (k = 0; k < 5; k++) {
+      m = measure(card, []);
+      spare = m.gap - 48;
+      if (Math.abs(spare) < 6 || (fx >= max && spare > 0)) break;
+      fx = Math.max(0, Math.min(max, fx + spare / Math.max(1, g.slots(card))));
+      card.style.setProperty('--fx', fx.toFixed(1) + 'px');
+    }
+    if (measure(card, []).gap < 16) { fx = 0; card.style.setProperty('--fx', '0px'); }
+    return Math.round(fx);
+  }
   function fontsReady() { return document.fonts ? document.fonts.ready : Promise.resolve(); }
 
   // ------------------------------------------------------------------ one card (filled by post_card.py) or the gallery
@@ -1203,6 +1586,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     void card.offsetHeight;
     fontsReady().then(function () {
       var r = fit(card);
+      r.grown = grow(card, r.zoom);
       r.fonts = Array.from(document.fonts || []).filter(function (f) { return f.status === 'loaded'; }).map(function (f) { return f.family.replace(/["']/g, ''); })
         .filter(function (f, i, a) { return a.indexOf(f) === i; });
       r.layout = data.layout; r.skin = data.skin;
@@ -1569,9 +1953,15 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
   MORE.long.topic = Object.assign({ type: 'topic', brand: 'Measured with <b>REA Viral</b>' }, MORE.long.report.topic);
   MORE.few.topic = Object.assign({ type: 'topic', brand: 'Measured with <b>REA Viral</b>' }, MORE.few.report.topic);
 
+  // versus + comparison samples: built by post_card.py from the comparison fixtures (make_compare_samples.py in the repo's tests)
+  var CMP_SAMPLES = /*CMP-SAMPLES*/{"versus":{"sample":{"kicker":"Versus · RTX 4090 by the hour","title":"<b>Novita AI<\/b> vs <b>RunPod<\/b>: the one-cent fight","sub":"Both on-demand, 1 GPU, USD. Read Dec 1, 2026 on their own pricing pages.","badge":"","verdict":{"n":"1⁠–⁠1","label":"<b>Novita AI<\/b> is a cent cheaper by the hour; <b>RunPod Community<\/b> keeps your files for a third less. Pick by how much you store."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"versus","a":{"name":"Novita AI","sub":"On-demand instance","short":"Novita AI","n":"$0.33","hl":"On-demand price, per hour","win":true,"tag":"Cheaper"},"b":{"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","short":"RunPod Community","n":"$0.34","hl":"On-demand price, per hour","win":false,"tag":""},"rows":[{"k":"On-demand price","u":"per hour","a":"$0.33","b":"$0.34","w":"a","s":0.5075,"main":true},{"k":"Interruptible","u":"per hour","a":"$0.17","b":"Not listed","w":"","s":null,"main":false},{"k":"Storage","u":"per GB a month","a":"$0.15","b":"$0.10","w":"b","s":0.4,"main":false},{"k":"100 render hours","u":"on-demand","a":"$33","b":"$34","w":"","s":0.5075,"main":false}],"n":4,"score":{"a":1,"b":1,"ties":0,"of":2,"label":"rows won of 2"}},"long":{"kicker":"Versus · made-up accounts, long names","title":"<b>@the_very_long_creator_handle<\/b> vs <b>@alexandra.montgomery.fitzgerald<\/b>","sub":"Each account against its own usual, Sep 1 – Nov 28, 2026.","badge":"","verdict":{"n":"3⁠–⁠1","label":"<b>@the_very_long_creator_handle<\/b> hits more often (31% against 27%) and wins 3⁠–⁠1 on the rows."},"foot":"Read Nov 28, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"versus","a":{"name":"@the_very_long_creator_handle","sub":"Instagram · 312 posts scored","short":"@the_very_long_creat…","n":"31%","hl":"Hit rate, posts at 2× their own usual","win":true,"tag":"Higher"},"b":{"name":"@alexandra.montgomery.fitzgerald","sub":"Instagram · 204 posts scored","short":"@alexandra.montgomer…","n":"27%","hl":"Hit rate, posts at 2× their own usual","win":false,"tag":""},"rows":[{"k":"Hit rate","u":"posts at 2× their own usual","a":"31%","b":"27%","w":"a","s":0.5345,"main":true},{"k":"Median views","u":"a post in the window","a":"98.1K","b":"41K","w":"a","s":0.7052,"main":false},{"k":"Views per follower","u":"median post","a":"0.08","b":"0.21","w":"b","s":0.2759,"main":false},{"k":"Best format","u":"vs their own usual","a":"12×","b":"4.3×","w":"a","s":0.7425,"main":false},{"k":"Followers","u":"","a":"1.2M","b":"196K","w":"","s":null,"main":false},{"k":"Posts a week","u":"","a":"9.8","b":"6.1","w":"","s":null,"main":false}],"n":6,"score":{"a":3,"b":1,"ties":0,"of":4,"label":"rows won of 4"}},"few":{"kicker":"Versus · RTX 4090 by the hour","title":"<b>Novita AI<\/b> vs <b>Salad<\/b>","sub":"On-demand and interruptible, 1 GPU, USD. Read Dec 1, 2026.","badge":"","verdict":{"n":"1⁠–⁠1","label":"<b>Novita AI<\/b> is cheaper on demand; <b>Salad<\/b> is cheaper when the job can be stopped."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"versus","a":{"name":"Novita AI","sub":"On-demand instance","short":"Novita AI","n":"$0.33","hl":"On-demand price, per hour","win":true,"tag":"Cheaper"},"b":{"name":"Salad","sub":"High priority · home PCs","short":"Salad","n":"$0.44","hl":"On-demand price, per hour","win":false,"tag":""},"rows":[{"k":"On-demand price","u":"per hour","a":"$0.33","b":"$0.44","w":"a","s":0.5714,"main":true},{"k":"Interruptible","u":"per hour","a":"$0.17","b":"$0.16","w":"b","s":0.4848,"main":false}],"n":2,"score":{"a":1,"b":1,"ties":0,"of":2,"label":"rows won of 2"}}},"comparison":{"sample":{"3":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; SimplePod costs 1.2× as much."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Interruptible","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"},{"k":"100 render hours","u":"on-demand","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.8684,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.17","best":false,"na":false},{"t":"$0.15","best":false,"na":false},{"t":"$33","best":true,"na":false}],"stats":[{"k":"Interruptible","v":"$0.17","best":false},{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.8947,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$34","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":1.0,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$38","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]}],"n":3},"4":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; Salad costs 1.3× as much."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Interruptible","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"},{"k":"100 render hours","u":"on-demand","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.75,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.17","best":false,"na":false},{"t":"$0.15","best":false,"na":false},{"t":"$33","best":true,"na":false}],"stats":[{"k":"Interruptible","v":"$0.17","best":false},{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.7727,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$34","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":0.8636,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$38","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":4,"name":"Salad","sub":"High priority · home PCs","n":"$0.44","na":false,"best":false,"gap":"1.3×","tag":"","bar":1.0,"cells":[{"t":"$0.44","best":false,"na":false},{"t":"$0.16","best":true,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$44","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"$0.16","best":true},{"k":"Storage","v":"Not listed","best":false}]}],"n":4},"5":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; Vast.ai costs 1.4× as much."},"foot":"Prices read Dec 1, 2026 · † not like for like · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Interruptible","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"},{"k":"100 render hours","u":"on-demand","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.7051,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.17","best":false,"na":false},{"t":"$0.15","best":false,"na":false},{"t":"$33","best":true,"na":false}],"stats":[{"k":"Interruptible","v":"$0.17","best":false},{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.7265,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$34","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":0.812,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$38","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":4,"name":"Salad","sub":"High priority · home PCs","n":"$0.44","na":false,"best":false,"gap":"1.3×","tag":"","bar":0.9402,"cells":[{"t":"$0.44","best":false,"na":false},{"t":"$0.16","best":true,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$44","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"$0.16","best":true},{"k":"Storage","v":"Not listed","best":false}]},{"rank":5,"name":"Vast.ai","sub":"Median of 64 live offers","n":"$0.468","na":false,"best":false,"gap":"1.4×","tag":"","bar":1.0,"cells":[{"t":"$0.468","best":false,"na":false},{"t":"$0.323<sup>†<\/sup>","best":false,"na":false},{"t":"Set by each host","best":false,"na":true},{"t":"$46.80","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"$0.323<sup>†<\/sup>","best":false},{"k":"Storage","v":"Set by each host","best":false}]}],"n":5},"6":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; RunPod Secure costs 2.7× as much."},"foot":"Prices read Dec 1, 2026 · † not like for like · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Interruptible","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"},{"k":"100 render hours","u":"on-demand","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.3708,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.17","best":false,"na":false},{"t":"$0.15","best":false,"na":false},{"t":"$33","best":true,"na":false}],"stats":[{"k":"Interruptible","v":"$0.17","best":false},{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.382,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$34","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":0.427,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$38","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]},{"rank":4,"name":"Salad","sub":"High priority · home PCs","n":"$0.44","na":false,"best":false,"gap":"1.3×","tag":"","bar":0.4944,"cells":[{"t":"$0.44","best":false,"na":false},{"t":"$0.16","best":true,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$44","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"$0.16","best":true},{"k":"Storage","v":"Not listed","best":false}]},{"rank":5,"name":"Vast.ai","sub":"Median of 64 live offers","n":"$0.468","na":false,"best":false,"gap":"1.4×","tag":"","bar":0.5258,"cells":[{"t":"$0.468","best":false,"na":false},{"t":"$0.323<sup>†<\/sup>","best":false,"na":false},{"t":"Set by each host","best":false,"na":true},{"t":"$46.80","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"$0.323<sup>†<\/sup>","best":false},{"k":"Storage","v":"Set by each host","best":false}]},{"rank":6,"name":"RunPod Secure","sub":"41 GB RAM · 6 vCPUs","n":"$0.89","na":false,"best":false,"gap":"2.7×","tag":"","bar":1.0,"cells":[{"t":"$0.89","best":false,"na":false},{"t":"Not listed","best":false,"na":true},{"t":"$0.10","best":true,"na":false},{"t":"$89","best":false,"na":false}],"stats":[{"k":"Interruptible","v":"Not listed","best":false},{"k":"Storage","v":"$0.10","best":true}]}],"n":6}},"long":{"3":{"kicker":"Comparison · made-up accounts, long names","title":"Which <b>AI video creator<\/b> gets the most out of each post","sub":"Each account against its own usual, Sep 1 – Nov 28. A hit = a post at twice its own usual or more.","badge":"","verdict":{"n":"31%","label":"<b>@the_very_long_creator_handle<\/b> turns 31% of its posts into hits; @studio_k is 1.6× lower."},"foot":"Read Nov 28, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Account","main":{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},"cols":[{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},{"k":"Median views","u":"a post in the window","dir":"higher wins"},{"k":"Views per follower","u":"median post","dir":"higher wins"},{"k":"Best format","u":"vs their own usual","dir":"higher wins"}],"items":[{"rank":1,"name":"@the_very_long_creator_handle","sub":"Instagram · 312 posts scored","n":"31%","na":false,"best":true,"gap":"Highest","tag":"Highest","bar":1.0,"cells":[{"t":"31%","best":true,"na":false},{"t":"98.1K","best":true,"na":false},{"t":"0.08","best":false,"na":false},{"t":"12×","best":true,"na":false}],"stats":[{"k":"Median views","v":"98.1K","best":true},{"k":"Views per follower","v":"0.08","best":false}]},{"rank":2,"name":"@alexandra.montgomery.fitzgerald","sub":"Instagram · 204 posts scored","n":"27%","na":false,"best":false,"gap":"−13%","tag":"","bar":0.871,"cells":[{"t":"27%","best":false,"na":false},{"t":"41K","best":false,"na":false},{"t":"0.21","best":false,"na":false},{"t":"4.3×","best":false,"na":false}],"stats":[{"k":"Median views","v":"41K","best":false},{"k":"Views per follower","v":"0.21","best":false}]},{"rank":3,"name":"@studio_k","sub":"Instagram · 84 posts scored","n":"19%","na":false,"best":false,"gap":"−39%","tag":"","bar":0.6129,"cells":[{"t":"19%","best":false,"na":false},{"t":"12.4K","best":false,"na":false},{"t":"0.5","best":true,"na":false},{"t":"3.4×","best":false,"na":false}],"stats":[{"k":"Median views","v":"12.4K","best":false},{"k":"Views per follower","v":"0.5","best":true}]}],"n":3},"4":{"kicker":"Comparison · made-up accounts, long names","title":"Which <b>AI video creator<\/b> gets the most out of each post","sub":"Each account against its own usual, Sep 1 – Nov 28. A hit = a post at twice its own usual or more.","badge":"","verdict":{"n":"31%","label":"<b>@the_very_long_creator_handle<\/b> turns 31% of its posts into hits; @motion_kai is 1.9× lower."},"foot":"Read Nov 28, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Account","main":{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},"cols":[{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},{"k":"Median views","u":"a post in the window","dir":"higher wins"},{"k":"Views per follower","u":"median post","dir":"higher wins"},{"k":"Best format","u":"vs their own usual","dir":"higher wins"}],"items":[{"rank":1,"name":"@the_very_long_creator_handle","sub":"Instagram · 312 posts scored","n":"31%","na":false,"best":true,"gap":"Highest","tag":"Highest","bar":1.0,"cells":[{"t":"31%","best":true,"na":false},{"t":"98.1K","best":true,"na":false},{"t":"0.08","best":false,"na":false},{"t":"12×","best":true,"na":false}],"stats":[{"k":"Median views","v":"98.1K","best":true},{"k":"Views per follower","v":"0.08","best":false}]},{"rank":2,"name":"@alexandra.montgomery.fitzgerald","sub":"Instagram · 204 posts scored","n":"27%","na":false,"best":false,"gap":"−13%","tag":"","bar":0.871,"cells":[{"t":"27%","best":false,"na":false},{"t":"41K","best":false,"na":false},{"t":"0.21","best":false,"na":false},{"t":"4.3×","best":false,"na":false}],"stats":[{"k":"Median views","v":"41K","best":false},{"k":"Views per follower","v":"0.21","best":false}]},{"rank":3,"name":"@studio_k","sub":"Instagram · 84 posts scored","n":"19%","na":false,"best":false,"gap":"−39%","tag":"","bar":0.6129,"cells":[{"t":"19%","best":false,"na":false},{"t":"12.4K","best":false,"na":false},{"t":"0.5","best":false,"na":false},{"t":"3.4×","best":false,"na":false}],"stats":[{"k":"Median views","v":"12.4K","best":false},{"k":"Views per follower","v":"0.5","best":false}]},{"rank":4,"name":"@motion_kai","sub":"Instagram · 61 posts scored","n":"16%","na":false,"best":false,"gap":"−48%","tag":"","bar":0.5161,"cells":[{"t":"16%","best":false,"na":false},{"t":"6.2K","best":false,"na":false},{"t":"0.7","best":true,"na":false},{"t":"2.6×","best":false,"na":false}],"stats":[{"k":"Median views","v":"6.2K","best":false},{"k":"Views per follower","v":"0.7","best":true}]}],"n":4},"5":{"kicker":"Comparison · made-up accounts, long names","title":"Which <b>AI video creator<\/b> gets the most out of each post","sub":"Each account against its own usual, Sep 1 – Nov 28. A hit = a post at twice its own usual or more.","badge":"","verdict":{"n":"31%","label":"<b>@the_very_long_creator_handle<\/b> turns 31% of its posts into hits; @indie_lab is 2.8× lower."},"foot":"Read Nov 28, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Account","main":{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},"cols":[{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},{"k":"Median views","u":"a post in the window","dir":"higher wins"},{"k":"Views per follower","u":"median post","dir":"higher wins"},{"k":"Best format","u":"vs their own usual","dir":"higher wins"}],"items":[{"rank":1,"name":"@the_very_long_creator_handle","sub":"Instagram · 312 posts scored","n":"31%","na":false,"best":true,"gap":"Highest","tag":"Highest","bar":1.0,"cells":[{"t":"31%","best":true,"na":false},{"t":"98.1K","best":true,"na":false},{"t":"0.08","best":false,"na":false},{"t":"12×","best":true,"na":false}],"stats":[{"k":"Median views","v":"98.1K","best":true},{"k":"Views per follower","v":"0.08","best":false}]},{"rank":2,"name":"@alexandra.montgomery.fitzgerald","sub":"Instagram · 204 posts scored","n":"27%","na":false,"best":false,"gap":"−13%","tag":"","bar":0.871,"cells":[{"t":"27%","best":false,"na":false},{"t":"41K","best":false,"na":false},{"t":"0.21","best":false,"na":false},{"t":"4.3×","best":false,"na":false}],"stats":[{"k":"Median views","v":"41K","best":false},{"k":"Views per follower","v":"0.21","best":false}]},{"rank":3,"name":"@studio_k","sub":"Instagram · 84 posts scored","n":"19%","na":false,"best":false,"gap":"−39%","tag":"","bar":0.6129,"cells":[{"t":"19%","best":false,"na":false},{"t":"12.4K","best":false,"na":false},{"t":"0.5","best":false,"na":false},{"t":"3.4×","best":false,"na":false}],"stats":[{"k":"Median views","v":"12.4K","best":false},{"k":"Views per follower","v":"0.5","best":false}]},{"rank":4,"name":"@motion_kai","sub":"Instagram · 61 posts scored","n":"16%","na":false,"best":false,"gap":"−48%","tag":"","bar":0.5161,"cells":[{"t":"16%","best":false,"na":false},{"t":"6.2K","best":false,"na":false},{"t":"0.7","best":true,"na":false},{"t":"2.6×","best":false,"na":false}],"stats":[{"k":"Median views","v":"6.2K","best":false},{"k":"Views per follower","v":"0.7","best":true}]},{"rank":5,"name":"@indie_lab","sub":"Instagram · 40 posts scored","n":"11%","na":false,"best":false,"gap":"−65%","tag":"","bar":0.3548,"cells":[{"t":"11%","best":false,"na":false},{"t":"2.9K","best":false,"na":false},{"t":"0.69","best":false,"na":false},{"t":"1.9×","best":false,"na":false}],"stats":[{"k":"Median views","v":"2.9K","best":false},{"k":"Views per follower","v":"0.69","best":false}]}],"n":5},"6":{"kicker":"Comparison · made-up accounts, long names","title":"Which <b>AI video creator<\/b> gets the most out of each post","sub":"Each account against its own usual, Sep 1 – Nov 28. A hit = a post at twice its own usual or more.","badge":"","verdict":{"n":"31%","label":"<b>@the_very_long_creator_handle<\/b> turns 31% of its posts into hits; @clip_forge_and_friends_weekly is 3.9× lower."},"foot":"Read Nov 28, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Account","main":{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},"cols":[{"k":"Hit rate","u":"posts at 2× their own usual","dir":"higher wins"},{"k":"Median views","u":"a post in the window","dir":"higher wins"},{"k":"Views per follower","u":"median post","dir":"higher wins"},{"k":"Best format","u":"vs their own usual","dir":"higher wins"}],"items":[{"rank":1,"name":"@the_very_long_creator_handle","sub":"Instagram · 312 posts scored","n":"31%","na":false,"best":true,"gap":"Highest","tag":"Highest","bar":1.0,"cells":[{"t":"31%","best":true,"na":false},{"t":"98.1K","best":true,"na":false},{"t":"0.08","best":false,"na":false},{"t":"12×","best":true,"na":false}],"stats":[{"k":"Median views","v":"98.1K","best":true},{"k":"Views per follower","v":"0.08","best":false}]},{"rank":2,"name":"@alexandra.montgomery.fitzgerald","sub":"Instagram · 204 posts scored","n":"27%","na":false,"best":false,"gap":"−13%","tag":"","bar":0.871,"cells":[{"t":"27%","best":false,"na":false},{"t":"41K","best":false,"na":false},{"t":"0.21","best":false,"na":false},{"t":"4.3×","best":false,"na":false}],"stats":[{"k":"Median views","v":"41K","best":false},{"k":"Views per follower","v":"0.21","best":false}]},{"rank":3,"name":"@studio_k","sub":"Instagram · 84 posts scored","n":"19%","na":false,"best":false,"gap":"−39%","tag":"","bar":0.6129,"cells":[{"t":"19%","best":false,"na":false},{"t":"12.4K","best":false,"na":false},{"t":"0.5","best":false,"na":false},{"t":"3.4×","best":false,"na":false}],"stats":[{"k":"Median views","v":"12.4K","best":false},{"k":"Views per follower","v":"0.5","best":false}]},{"rank":4,"name":"@motion_kai","sub":"Instagram · 61 posts scored","n":"16%","na":false,"best":false,"gap":"−48%","tag":"","bar":0.5161,"cells":[{"t":"16%","best":false,"na":false},{"t":"6.2K","best":false,"na":false},{"t":"0.7","best":true,"na":false},{"t":"2.6×","best":false,"na":false}],"stats":[{"k":"Median views","v":"6.2K","best":false},{"k":"Views per follower","v":"0.7","best":true}]},{"rank":5,"name":"@indie_lab","sub":"Instagram · 40 posts scored","n":"11%","na":false,"best":false,"gap":"−65%","tag":"","bar":0.3548,"cells":[{"t":"11%","best":false,"na":false},{"t":"2.9K","best":false,"na":false},{"t":"0.69","best":false,"na":false},{"t":"1.9×","best":false,"na":false}],"stats":[{"k":"Median views","v":"2.9K","best":false},{"k":"Views per follower","v":"0.69","best":false}]},{"rank":6,"name":"@clip_forge_and_friends_weekly","sub":"Instagram · 118 posts scored","n":"8%","na":false,"best":false,"gap":"−74%","tag":"","bar":0.2581,"cells":[{"t":"8%","best":false,"na":false},{"t":"1.1K","best":false,"na":false},{"t":"0.52","best":false,"na":false},{"t":"1.4×","best":false,"na":false}],"stats":[{"k":"Median views","v":"1.1K","best":false},{"k":"Views per follower","v":"0.52","best":false}]}],"n":6}},"few":{"3":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; SimplePod costs 1.2× as much."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.8684,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.15","best":false,"na":false}],"stats":[{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.8947,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":1.0,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]}],"n":3},"4":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; Salad costs 1.3× as much."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.75,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.15","best":false,"na":false}],"stats":[{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.7727,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":0.8636,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":4,"name":"Salad","sub":"High priority · home PCs","n":"$0.44","na":false,"best":false,"gap":"1.3×","tag":"","bar":1.0,"cells":[{"t":"$0.44","best":false,"na":false},{"t":"Not listed","best":false,"na":true}],"stats":[{"k":"Storage","v":"Not listed","best":false}]}],"n":4},"5":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; Vast.ai costs 1.4× as much."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.7051,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.15","best":false,"na":false}],"stats":[{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.7265,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":0.812,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":4,"name":"Salad","sub":"High priority · home PCs","n":"$0.44","na":false,"best":false,"gap":"1.3×","tag":"","bar":0.9402,"cells":[{"t":"$0.44","best":false,"na":false},{"t":"Not listed","best":false,"na":true}],"stats":[{"k":"Storage","v":"Not listed","best":false}]},{"rank":5,"name":"Vast.ai","sub":"Median of 64 live offers","n":"$0.468","na":false,"best":false,"gap":"1.4×","tag":"","bar":1.0,"cells":[{"t":"$0.468","best":false,"na":false},{"t":"Set by each host","best":false,"na":true}],"stats":[{"k":"Storage","v":"Set by each host","best":false}]}],"n":5},"6":{"kicker":"Comparison · GPU rental","title":"Where to rent an <b>RTX 4090<\/b> by the hour","sub":"On-demand, 1 GPU, USD before tax. Read Dec 1, 2026 on each provider’s own pricing page.","badge":"","verdict":{"n":"$0.33","label":"<b>Novita AI<\/b> is the cheapest at $0.33 an hour; RunPod Secure costs 2.7× as much."},"foot":"Prices read Dec 1, 2026 · COMPARE.md","brand":"Compared with <b>REA Viral<\/b>","type":"comparison","item_word":"Provider","main":{"k":"On-demand price","u":"per hour","dir":"lower wins"},"cols":[{"k":"On-demand price","u":"per hour","dir":"lower wins"},{"k":"Storage","u":"per GB a month","dir":"lower wins"}],"items":[{"rank":1,"name":"Novita AI","sub":"On-demand instance","n":"$0.33","na":false,"best":true,"gap":"Cheapest","tag":"Cheapest","bar":0.3708,"cells":[{"t":"$0.33","best":true,"na":false},{"t":"$0.15","best":false,"na":false}],"stats":[{"k":"Storage","v":"$0.15","best":false}]},{"rank":2,"name":"RunPod Community","sub":"41 GB RAM · 6 vCPUs","n":"$0.34","na":false,"best":false,"gap":"1.03×","tag":"","bar":0.382,"cells":[{"t":"$0.34","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":3,"name":"SimplePod","sub":"Docker · a from-price","n":"$0.38","na":false,"best":false,"gap":"1.2×","tag":"","bar":0.427,"cells":[{"t":"$0.38","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]},{"rank":4,"name":"Salad","sub":"High priority · home PCs","n":"$0.44","na":false,"best":false,"gap":"1.3×","tag":"","bar":0.4944,"cells":[{"t":"$0.44","best":false,"na":false},{"t":"Not listed","best":false,"na":true}],"stats":[{"k":"Storage","v":"Not listed","best":false}]},{"rank":5,"name":"Vast.ai","sub":"Median of 64 live offers","n":"$0.468","na":false,"best":false,"gap":"1.4×","tag":"","bar":0.5258,"cells":[{"t":"$0.468","best":false,"na":false},{"t":"Set by each host","best":false,"na":true}],"stats":[{"k":"Storage","v":"Set by each host","best":false}]},{"rank":6,"name":"RunPod Secure","sub":"41 GB RAM · 6 vCPUs","n":"$0.89","na":false,"best":false,"gap":"2.7×","tag":"","bar":1.0,"cells":[{"t":"$0.89","best":false,"na":false},{"t":"$0.10","best":true,"na":false}],"stats":[{"k":"Storage","v":"$0.10","best":true}]}],"n":6}}}}/*/CMP-SAMPLES*/;
+  var COUNTS = ['3', '4', '5', '6'];
   var CONTENT = [['sample', 'Real runs'], ['long', 'Long text (fit test)'], ['few', 'Fewer items']];
   var KIND_TABS = [
-    ['all-new', 'All new (12)'],
+    ['vs-all', 'Versus + comparison 3–6 (new)'],
+    ['versus', 'Versus (v1–v4)'],
+    ['comparison', 'Comparison (m1–m4)'],
+    ['all-new', 'All new in 0.5.1 (12)'],
     ['teardown', 'Teardown (t1–t5)'],
     ['report', 'Niche (r1–r6)'],
     ['post', 'Post (p1–p3)'],
@@ -1583,17 +1973,23 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     ['compare', 'Compare (x1)'],
     ['topic', 'Topic (r6)']
   ];
-  function sampleOf(c, k) { return c === 'sample' ? SAMPLE[k] : MORE[c][k]; }
+  function sampleOf(c, k, n) {
+    if (k === 'versus') return CMP_SAMPLES.versus[c];
+    if (k === 'comparison') return CMP_SAMPLES.comparison[c][n || '6'];
+    return c === 'sample' ? SAMPLE[k] : MORE[c][k];
+  }
 
   var H = location.hash || '';
   var kindMatch = H.match(/^#([a-z-]+)/);
-  var kind = (kindMatch && (kindMatch[1] === 'all-new' || LAYOUTS[kindMatch[1]])) ? kindMatch[1] : 'all-new';
-  var only = (H.match(/l=(\w+)/) || [])[1] || null;
-  var skin = (H.match(/skin=(\w+)/) || [])[1] || 'cobalt';
-  var content = (H.match(/c=(\w+)/) || [])[1] || 'sample';
+  var kind = (kindMatch && (kindMatch[1] === 'all-new' || kindMatch[1] === 'vs-all' || LAYOUTS[kindMatch[1]])) ? kindMatch[1] : 'vs-all';
+  var only = (H.match(/[#&]l=(\w+)/) || [])[1] || null;
+  var skin = (H.match(/[#&]skin=(\w+)/) || [])[1] || 'cobalt';
+  var content = (H.match(/[#&]c=(\w+)/) || [])[1] || 'sample';
   if (!MORE[content]) content = 'sample';
+  var count = (H.match(/[#&]n=(\w+)/) || [])[1] || 'all';
+  if (count !== 'all' && COUNTS.indexOf(count) < 0) count = 'all';
 
-  function hash() { try { history.replaceState(null, '', '#' + kind + '&skin=' + skin + (content !== 'sample' ? '&c=' + content : '') + (only ? '&l=' + only : '')); } catch (e) {} }
+  function hash() { try { history.replaceState(null, '', '#' + kind + '&skin=' + skin + (content !== 'sample' ? '&c=' + content : '') + (count !== 'all' ? '&n=' + count : '') + (only ? '&l=' + only : '')); } catch (e) {} }
   function seg(id, list, cur, set) {
     var el = document.getElementById(id); el.textContent = '';
     list.forEach(function (k) {
@@ -1605,15 +2001,24 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
     seg('kind', KIND_TABS, kind, function (k) { kind = k; only = null; });
     seg('skin', SKINS.map(function (k) { return [k[0], k[1] + (k[0] === 'cobalt' ? ' (default)' : '')]; }).concat([['all', 'All styles']]), skin, function (k) { skin = k; });
     seg('content', CONTENT, content, function (k) { content = k; });
+    var cseg = document.getElementById('count');
+    cseg.style.display = kind === 'comparison' ? '' : 'none';
+    seg('count', COUNTS.map(function (n) { return [n, n + ' items']; }).concat([['all', 'All counts']]), count, function (k) { count = k; });
     var v = document.getElementById('view'); v.textContent = '';
     var skins = skin === 'all' ? SKINS.map(function (k) { return k[0]; }) : [skin];
-    var entries;
+    function of(k, n) { return LAYOUTS[k].filter(function (l) { return !only || l[0] === only; }).map(function (l) { return [k, l[0], l[1], n]; }); }
+    var groups;  // [header or null, entries]
     if (kind === 'all-new') {
-      entries = NEW_GALLERY.filter(function (e) { return !only || e[1] === only; });
+      groups = [[null, NEW_GALLERY.filter(function (e) { return !only || e[1] === only; })]];
+    } else if (kind === 'vs-all') {
+      groups = [['Versus · 2 items', of('versus')]].concat(COUNTS.map(function (n) { return ['Comparison · ' + n + ' items', of('comparison', n)]; }));
+    } else if (kind === 'comparison') {
+      groups = (count === 'all' ? COUNTS : [count]).map(function (n) { return [count === 'all' || only ? 'Comparison · ' + n + ' items' : null, of('comparison', n)]; });
     } else {
-      entries = LAYOUTS[kind].filter(function (l) { return !only || l[0] === only; }).map(function (l) { return [kind, l[0], l[1]]; });
+      groups = [[null, of(kind)]];
     }
-    var per = only ? (skin === 'all' ? 4 : 1) : (entries.length <= 3 ? Math.max(entries.length, 3) : 4);
+    var most = Math.max.apply(null, groups.map(function (g) { return g[1].length; }));
+    var per = only ? (skin === 'all' || groups.length > 1 ? 4 : 1) : (most <= 3 ? Math.max(most, 3) : 4);
     var W = per === 1 ? 1080 : Math.min(420, Math.floor((v.clientWidth - 24 * (per - 1)) / per)), s = W / 1080, made = [];
     skins.forEach(function (sk) {
       if (skin === 'all') {
@@ -1621,23 +2026,36 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:6px;padding:0
         hd.textContent = SKINS.filter(function (k) { return k[0] === sk; })[0][1] + (sk === 'cobalt' ? ' · default' : '') + (NO_ICON[sk] ? ' · no icons' : '');
         v.appendChild(hd);
       }
-      entries.forEach(function (e, i) {
-        var ek = e[0], lid = e[1], lname = e[2];
-        var d = {}, k, src = sampleOf(content, ek);
-        for (k in src) d[k] = src[k];
-        d.layout = lid; d.skin = sk;
-        var c = build(d), fig = document.createElement('figure'), box = document.createElement('div'), cap = document.createElement('figcaption');
-        box.className = 'box'; box.style.width = W + 'px'; box.style.height = Math.round(1350 * s) + 'px'; fig.style.width = W + 'px';
-        c.style.transform = 'scale(' + s + ')'; box.appendChild(c);
-        cap.textContent = (i + 1) + ' · ' + lname + ' · ' + lid + (skin === 'all' ? ' · ' + sk : '');
-        fig.appendChild(box); fig.appendChild(cap); v.appendChild(fig); made.push([c, cap]);
-        fig.style.cursor = only ? 'zoom-out' : 'zoom-in';
-        fig.onclick = function () { if (only) { only = null; } else { only = lid; if (skin === 'all') skin = sk; } hash(); render(); };
+      groups.forEach(function (g) {
+        if (g[0] && (skin !== 'all' || groups.length > 1)) {
+          var gh = document.createElement('div'); gh.className = 'row-h'; gh.textContent = g[0] + (skin === 'all' ? ' · ' + sk : '');
+          v.appendChild(gh);
+        }
+        g[1].forEach(function (e, i) {
+          var ek = e[0], lid = e[1], lname = e[2], n = e[3];
+          var d = {}, k, src = sampleOf(content, ek, n);
+          for (k in src) d[k] = src[k];
+          d.layout = lid; d.skin = sk;
+          var c = build(d), fig = document.createElement('figure'), box = document.createElement('div'), cap = document.createElement('figcaption');
+          box.className = 'box'; box.style.width = W + 'px'; box.style.height = Math.round(1350 * s) + 'px'; fig.style.width = W + 'px';
+          c.style.transform = 'scale(' + s + ')'; box.appendChild(c);
+          cap.textContent = (i + 1) + ' · ' + lname + ' · ' + lid + (n ? ' · ' + n + ' items' : '') + (skin === 'all' ? ' · ' + sk : '');
+          fig.appendChild(box); fig.appendChild(cap); v.appendChild(fig); made.push([c, cap]);
+          fig.style.cursor = only ? 'zoom-out' : 'zoom-in';
+          fig.onclick = function () {
+            if (only) { only = null; } else {
+              only = lid; if (skin === 'all') skin = sk;
+              if (kind === 'vs-all') { kind = ek; if (n) count = n; } else if (n) count = n;
+            }
+            hash(); render();
+          };
+        });
       });
     });
     fontsReady().then(function () {
       made.forEach(function (x) {
         var r = fit(x[0]);
+        grow(x[0], r.zoom);
         if (!r.ok) { x[1].className = 'bad'; x[1].textContent += ' · ' + r.problems.join('; '); }
         else if (r.zoom < 1 || r.shrunk.length) x[1].textContent += ' · fitted' + (r.zoom < 1 ? ' ' + Math.round(r.zoom * 100) + ' %' : '') + (r.shrunk.length ? ', ' + r.shrunk.length + ' shrunk' : '');
       });

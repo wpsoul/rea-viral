@@ -1,6 +1,6 @@
 ---
 name: rea-viral
-description: "Reverse engineer what goes viral on social networks (YouTube Shorts, TikTok, Instagram, X, Threads, LinkedIn). Four ways in: one account (the main way: what worked and what did not, why it grows, its formats, how it writes, its comments, which posts brought followers), one post (why it beat its creator's usual, its words, whether the creator repeats it), a niche (which formats and hooks work NOW across many creators, which fade, who to watch) or words only (a voice sheet, a draft checked). Each run ends in a report: an Account, Post or Niche report, one HTML file. A trend beats its own creator's usual, never the biggest number; scripts do the numbers; every claim carries its evidence. Hands the report to a planner connector. Use when the user asks why an account grows ("REA Viral: why is @x growing") or what works for it, why a post blew up, what is trending in a niche, which formats or hooks go viral, for a competitor teardown, a hook analysis, to write like a creator, or to remake a viral format."
+description: "Reverse engineer what goes viral on social networks (YouTube Shorts, TikTok, Instagram, X, Threads, LinkedIn). Five ways in: one account (the main way: what worked and what did not, why it grows, its formats, how it writes, its comments, which posts brought followers), one post (why it beat its creator's usual, its words, whether the creator repeats it), a niche (which formats and hooks work NOW across many creators, which fade, who to watch), words only (a voice sheet, a draft checked) or a comparison (2 to 6 things on the same measures, any data: prices, plans, tools, models, accounts; every value with its source; a versus or comparison post card). Each run ends in a report: an Account, Post or Niche report, one HTML file. A trend beats its own creator's usual, never the biggest number; scripts do the numbers; every claim carries its evidence. Hands the report to a planner connector. Use when the user asks why an account grows ("REA Viral: why is @x growing") or what works for it, why a post blew up, what is trending in a niche, which formats or hooks go viral, for a competitor teardown, a hook analysis, to write like a creator, to remake a viral format, or to compare things for a post ("X vs Y", "compare A, B and C", "which is cheapest", a versus or comparison card)."
 ---
 
 # REA Viral
@@ -27,6 +27,7 @@ Decide from what the user gave, before any setup question. Show no menu when the
 | A niche, a topic, keywords or tags, a list of accounts, "what works now in X", "what's trending in X" | **A niche**: the **Niche report** | Which formats and hooks work NOW across many creators (**the niche's formats**) and which fade; the trends behind them; recipes; who to watch | `references/niche.md` |
 | "REA Viral: is `<topic>` still worth posting", "REA Viral topic check `<topic>`", "is `<topic>` saturated?" | **A topic check** (standalone or inside a niche run) | Saturation (how many posts & big accounts already broke out), 6h vs prior 6h momentum (rising / flat / fading), lateness vs first 100K+ post, one-line verdict, `TOPIC.md`, report block & `r6` card | `references/niche.md` ("Topic check") |
 | "How do they write?", "what hooks work in X?", a draft to check | **Words only** | How an account or a niche writes, its voice sheet or hooks, drafts; the user's own draft checked | `references/writing.md`, "Words only" |
+| Two to six things to set side by side: "X vs Y", "compare A, B and C", "which is cheapest / fastest", prices, plans, GPU rental, tools, models, a company's numbers, accounts | **A comparison** | Which is best on the measure that answers the question and by how much, what else differs, every value with its source and the day it was read; a **versus** card (2 items) or a **comparison** card (3 to 6) | `references/compare.md` |
 
 - Several accounts and no question about one of them: a niche, with those accounts as its seeds.
 - An account plus "what works in its niche": a niche, with that account as a seed.
@@ -91,7 +92,8 @@ Each way uses these in its own order (its reference has the exact commands):
 | Comments | The comment section as a tactic (account run) | `comment_tactics.py` | `comments.md` |
 | Reading | Your claims, each labelled: what worked and what did not | `findings.json` | `handover.md` |
 | Hand-over | The report (one file), the file for agents, the planner files | `build_report.py` | `handover.md` |
-| Post picture | Make a 1080 × 1350 post card (22 layouts across 9 report types: `t1`–`t5`, `r1`–`r6`, `p1`–`p3`, `f1`–`f2`, `a1`–`a2`, `d1`, `w1`, `c1`, `x1` × 7 styles) | `post_card.py`, `render_card.mjs` | `post.md` |
+| Comparison | 2 to 6 items on the same measures: sources checked, units converted, best of each row, ties, gaps, ranking, rows won, the facts a verdict may use | `compare.py` | `compare.md` |
+| Post picture | Make a 1080 × 1350 post card (30 layouts across 11 report types: `t1`–`t5`, `r1`–`r6`, `p1`–`p3`, `f1`–`f2`, `a1`–`a2`, `d1`, `w1`, `c1`, `x1`, versus `v1`–`v4`, comparison `m1`–`m4` × 7 styles) | `post_card.py`, `render_card.mjs` | `post.md` |
 | Making | A format as a video, checked against its recipe | `render_page.mjs`, `remake_check.py`, `check_app.py` | `remake.md` |
 
 Always `validate.py <run>` after writing the corpus, and go on only at 0 errors.
@@ -119,6 +121,12 @@ Niche report; `NICHE.md`; `radar_rows.json`, one row per format of the niche). `
 planner rows (`planner_rows.json`).
 
 **A topic check** (`rea-viral/topic-<slug>/`, or inside a niche folder): write `topic.json` and `topic_posts.csv` (one cheap search page per 6h window, top 10) → `validate.py` → `topic_check.py` (saturation, 6h momentum, lateness, plain verdict, `topic_check.json`, `TOPIC.md`) → `build_report.py` (standalone `report.html`, or embedded inside Niche `report.html` + `NICHE.md`) → optional `post_card.py <run> --layout r6`.
+
+**A comparison** (`rea-viral/compare-<slug>/`): one question (it sets the unit) → 2 to 6 items, like for like, each
+name unique → the conditions held equal → the measures (the main one first, which way wins) → each value read on the
+item's own page with the day and the line seen, empty said as empty → `compare.json` → `compare.py` (fix every FIX;
+`compare_result.json`, `COMPARE.md`) → `post_card.py` (versus `v1`–`v4` for 2 items or `--pick a,b`, comparison
+`m1`–`m4` for 3 to 6 or `--top N`): `references/compare.md`. Accounts: `compare.py <folder> --from-runs <run> <run> ...`.
 
 **Words only**: the words of an account (`text_probe.py` on its folder, `voice.md`) or of a niche (`hooks.md`), drafts
 checked by `draft_check.py`; the user's own draft with no reference: the editor's pass and `draft_check.py <folder>
@@ -161,7 +169,7 @@ and 3 formats (Format Radar)"; nothing saved, no line.
   videos (Scale it or Underused first): **Basic** (an HTML page rendered to MP4), **Standard** (an editable video:
   GreenLight Motion or HyperFrames, the user's pick) or **Advanced** (GreenLight Dash's Rebuild by Style). Every
   result passes `remake_check.py` against the recipe (`references/remake.md`).
-- **Draft posts** in the voice or with the hooks measured, checked by `draft_check.py`, or **make a 1080 × 1350 post picture** (`post_card.py`, `references/post.md`: 22 layouts across teardowns, niche reports, topic checks, post reviews, format recipes, accounts, draft checks, voice, comments and comparisons).
+- **Draft posts** in the voice or with the hooks measured, checked by `draft_check.py`, or **make a 1080 × 1350 post picture** (`post_card.py`, `references/post.md`: 30 layouts across teardowns, niche reports, topic checks, post reviews, format recipes, accounts, draft checks, voice, comments, compare-two, versus and comparison).
 - **The next way in**, in one line: an account run offers the niche run for its niche; a post run offers its
   creator's account or its niche; a niche run starts from its strongest format and offers to go deeper into a creator
   who owns it.
@@ -197,6 +205,8 @@ rea-viral/niche-<slug>/                 a niche: niche.json, found.csv, accounts
                                         post picture: card.json post-card.html post-card.png)
 rea-viral/topic-<slug>/                 a topic check: topic.json, topic_posts.csv, topic_check.json, TOPIC.md,
                                         report.html report-light.html (post picture: card.json post-card.png)
+rea-viral/compare-<slug>/               a comparison: compare.json, compare_result.json, COMPARE.md, card.json,
+                                        post-card.html post-card.png (post-cards/ for several layouts or styles)
 rea-viral/watch/                        Watch for every account
 ```
 
@@ -232,12 +242,18 @@ Every file and column: `references/data-shape.md`. Version 1 and 2 account folde
 | `build_report.py` says pictures were left out | The page stays under 3 MB: a picture over its cap (no `ffmpeg` to make it smaller) or over the budget shows as a grey tile, still linked to its post. Put `ffmpeg` on PATH and build again to keep more |
 | A planner tool refuses a record or a row | Fix the field it names and send again; never change the report's findings to fit |
 | A chat's planner tool refuses even the light page's size | Save the record without a page (the user sees the brief and the summary), and say the full report is in the run folder |
+| `compare.py` prints FIX lines | Fix each one in `compare.json` (a value with no source, no read date, a name used twice, a missing value with no `why`); never drop an item to silence a check you could fix |
+| A comparison's price page is drawn by JavaScript or needs a sign-in | Read it with a browser tool; what still cannot be read is `{"v": null, "why": "could not read"}`, never a number from memory or a search snippet |
+| A page shows its own old date, or a source is over 30 days old | Read it again; else mark the source `"dated"` and let the card say so, or leave the item out |
+| Only one item has a value in a row | That row has no winner (one value beats nobody); say "Not listed" for the others |
+| The main measure is a tie, or only one item has it | No `{winner}` on the card: the verdict says it is a tie or names who wins the other rows |
 
 ## References
 
 `account-run.md` (one account, step by step) · `post-run.md` (one post) · `niche.md` (a niche: its formats across
-creators, finding posts) · `writing.md` (words, hooks, voice sheet, drafts, words only) · `data-shape.md` (every file
+creators, finding posts) · `writing.md` (words, hooks, voice sheet, drafts, words only) · `compare.md` (a comparison: 2 to 6 items, sourced
+values, versus and comparison cards) · `data-shape.md` (every file
 and column) · `connections.md` (readers, what each costs in depth, a planner connector) · `numbers.md` (every measure)
 · `deep-read.md` (watching videos) · `comments.md` · `radar.md` (formats: one account's Format map, the formats of a
-niche, recipes) · `handover.md` (findings.json, what did not work, the reports, the planner files) · `growth.md` (growth mode: why an account grows, what to copy, the reply draft + `post-card.png`) · `post.md` (1080 × 1350 post cards: 22 layouts × 7 styles) · `remake.md`
+niche, recipes) · `handover.md` (findings.json, what did not work, the reports, the planner files) · `growth.md` (growth mode: why an account grows, what to copy, the reply draft + `post-card.png`) · `post.md` (1080 × 1350 post cards: 30 layouts × 7 styles) · `remake.md`
 (Basic, Standard: GreenLight Motion or HyperFrames, Advanced) · `watch.md` (Scout and Watch).

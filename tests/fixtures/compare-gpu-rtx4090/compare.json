@@ -1,0 +1,258 @@
+{
+  "schema": "rea-viral/compare@1",
+  "question": "Where is it cheapest to rent one RTX 4090 by the hour?",
+  "subject": "RTX 4090 cloud rental",
+  "conditions": "1× RTX 4090, on-demand (not interruptible), the lowest listed price, USD before tax, read on each provider's own pricing page",
+  "as_of": "2026-12-01",
+  "currency": "$",
+  "item_word": "Provider",
+  "main": "price_hr",
+  "metrics": [
+    {
+      "id": "price_hr",
+      "label": "On-demand price",
+      "unit": "per hour",
+      "format": "money",
+      "better": "lower"
+    },
+    {
+      "id": "spot_hr",
+      "label": "Interruptible",
+      "unit": "per hour",
+      "format": "money",
+      "better": "lower"
+    },
+    {
+      "id": "storage",
+      "label": "Storage",
+      "unit": "per GB a month",
+      "format": "money",
+      "better": "lower"
+    },
+    {
+      "id": "hours100",
+      "label": "100 render hours",
+      "unit": "on-demand",
+      "format": "money",
+      "better": "lower",
+      "derive": {
+        "op": "multiply",
+        "of": [
+          "price_hr"
+        ],
+        "times": 100
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "novita",
+      "name": "Novita AI",
+      "sub": "On-demand instance",
+      "url": "https://novita.ai/pricing?gpu=1",
+      "values": {
+        "price_hr": {
+          "v": 0.33,
+          "source": "novita-od"
+        },
+        "spot_hr": {
+          "v": 0.17,
+          "source": "novita-spot"
+        },
+        "storage": {
+          "v": 0.005,
+          "source": "novita-disk",
+          "convert": {
+            "times": 30,
+            "why": "listed per GB a day; 30-day month"
+          }
+        }
+      }
+    },
+    {
+      "id": "runpod-community",
+      "name": "RunPod Community",
+      "sub": "41 GB RAM · 6 vCPUs",
+      "url": "https://www.runpod.io/pricing",
+      "values": {
+        "price_hr": {
+          "v": 0.34,
+          "source": "runpod-community"
+        },
+        "spot_hr": {
+          "v": null,
+          "why": "not listed"
+        },
+        "storage": {
+          "v": 0.1,
+          "source": "runpod-disk",
+          "note": "volume disk while running ($0.20 idle)"
+        }
+      }
+    },
+    {
+      "id": "simplepod",
+      "name": "SimplePod",
+      "sub": "Docker · a from-price",
+      "url": "https://simplepod.ai/pricing",
+      "values": {
+        "price_hr": {
+          "v": 0.38,
+          "source": "simplepod-od",
+          "note": "a \"from\" price"
+        },
+        "spot_hr": {
+          "v": null,
+          "why": "not listed"
+        },
+        "storage": {
+          "v": 0.1,
+          "source": "simplepod-disk"
+        }
+      }
+    },
+    {
+      "id": "salad",
+      "name": "Salad",
+      "sub": "High priority · home PCs",
+      "url": "https://salad.com/pricing/",
+      "values": {
+        "price_hr": {
+          "v": 0.44,
+          "source": "salad",
+          "note": "runs on home PCs; a node can still drop"
+        },
+        "spot_hr": {
+          "v": 0.16,
+          "source": "salad",
+          "note": "the Lowest (batch) tier, the most interruptible"
+        },
+        "storage": {
+          "v": null,
+          "why": "not listed"
+        }
+      }
+    },
+    {
+      "id": "vast",
+      "name": "Vast.ai",
+      "sub": "Median of 64 live offers",
+      "url": "https://vast.ai/pricing/gpu/RTX-4090",
+      "values": {
+        "price_hr": {
+          "v": 0.468,
+          "source": "vast-od",
+          "note": "median of 64 live 1× offers; hosts set prices"
+        },
+        "spot_hr": {
+          "v": 0.323,
+          "source": "vast-bid",
+          "unlike": "median minimum bid; a winning bid can be higher"
+        },
+        "storage": {
+          "v": null,
+          "why": "set by each host"
+        }
+      }
+    },
+    {
+      "id": "runpod-secure",
+      "name": "RunPod Secure",
+      "sub": "41 GB RAM · 6 vCPUs",
+      "url": "https://www.runpod.io/pricing",
+      "values": {
+        "price_hr": {
+          "v": 0.89,
+          "source": "runpod-secure"
+        },
+        "spot_hr": {
+          "v": null,
+          "why": "not listed"
+        },
+        "storage": {
+          "v": 0.1,
+          "source": "runpod-disk"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "novita-od",
+      "kind": "list_price",
+      "url": "https://novita.ai/pricing?gpu=1",
+      "read": "2026-12-01",
+      "quote": "1x RTX 4090 24GB ... On-Demand | 1x GPU | $0.33/hr"
+    },
+    {
+      "id": "novita-spot",
+      "kind": "list_price",
+      "url": "https://novita.ai/pricing?gpu=1",
+      "read": "2026-12-01",
+      "quote": "Spot | 1x GPU | $0.17/hr"
+    },
+    {
+      "id": "novita-disk",
+      "kind": "list_price",
+      "url": "https://novita.ai/pricing?gpu=1",
+      "read": "2026-12-01",
+      "quote": "Volume Disk | Pay-as-you-go ... Unit price: $0.005/GB/day"
+    },
+    {
+      "id": "runpod-community",
+      "kind": "list_price",
+      "url": "https://www.runpod.io/pricing",
+      "read": "2026-12-01",
+      "quote": "RTX 4090 24 GB VRAM 41 GB RAM 6 vCPUs $0.34/hr (Community Cloud)"
+    },
+    {
+      "id": "runpod-secure",
+      "kind": "list_price",
+      "url": "https://www.runpod.io/pricing",
+      "read": "2026-12-01",
+      "quote": "RTX 4090 24 GB VRAM 41 GB RAM 6 vCPUs $0.89/hr (Secure Cloud)"
+    },
+    {
+      "id": "runpod-disk",
+      "kind": "list_price",
+      "url": "https://www.runpod.io/pricing",
+      "read": "2026-12-01",
+      "quote": "Volume Disk | Running - $0.10/GB/mo | Idle - $0.20/GB/mo"
+    },
+    {
+      "id": "simplepod-od",
+      "kind": "list_price",
+      "url": "https://simplepod.ai/pricing",
+      "read": "2026-12-01",
+      "quote": "RTX 4090 24 GB | Docker | from $0.38/h"
+    },
+    {
+      "id": "simplepod-disk",
+      "kind": "list_price",
+      "url": "https://simplepod.ai/pricing",
+      "read": "2026-12-01",
+      "quote": "Storage / Network volume: $0.10/GB per month"
+    },
+    {
+      "id": "salad",
+      "kind": "list_price",
+      "url": "https://salad.com/pricing/",
+      "read": "2026-12-01",
+      "quote": "RTX 4090 | 24 GB | $0.440 | $0.347 | $0.253 | $0.160 (High | Medium | Low | Lowest)"
+    },
+    {
+      "id": "vast-od",
+      "kind": "measured",
+      "url": "https://console.vast.ai/api/v0/bundles/ (1x RTX 4090, rentable, on-demand)",
+      "read": "2026-12-01",
+      "quote": "median dph_total of 64 rentable 1x RTX 4090 on-demand offers = 0.468 $/hr"
+    },
+    {
+      "id": "vast-bid",
+      "kind": "measured",
+      "url": "https://console.vast.ai/api/v0/bundles/ (1x RTX 4090, rentable, type bid)",
+      "read": "2026-12-01",
+      "quote": "median dph_total of 64 interruptible 1x RTX 4090 offers (minimum bid) = 0.323 $/hr"
+    }
+  ]
+}
