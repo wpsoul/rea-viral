@@ -1,6 +1,6 @@
 ---
 name: rea-viral
-description: "Reverse engineer what goes viral on social networks (YouTube Shorts, TikTok, Instagram, X, Threads, LinkedIn). Five ways in: one account (the main way: what worked and what did not, why it grows, its formats, how it writes, its comments, which posts brought followers), one post (why it beat its creator's usual, its words, whether the creator repeats it), a niche (which formats and hooks work NOW across many creators, which fade, who to watch), words only (a voice sheet, a draft checked) or a comparison (2 to 6 things on the same measures, any data: prices, plans, tools, models, accounts; every value with its source; a versus or comparison post card). Each run ends in a report: an Account, Post or Niche report, one HTML file. A trend beats its own creator's usual, never the biggest number; scripts do the numbers; every claim carries its evidence. Hands the report to a planner connector. Use when the user asks why an account grows ("REA Viral: why is @x growing") or what works for it, why a post blew up, what is trending in a niche, which formats or hooks go viral, for a competitor teardown, a hook analysis, to write like a creator, to remake a viral format, or to compare things for a post ("X vs Y", "compare A, B and C", "which is cheapest", a versus or comparison card)."
+description: "Reverse engineer what goes viral on social networks (YouTube Shorts, TikTok, Instagram, X, Threads, LinkedIn) and turn your own videos, links or guides into shareable pages. Six ways in: one account (the main way: what worked and what did not, why it grows, its formats, how it writes, its comments, which posts brought followers), one post (why it beat its creator's usual, its words, whether the creator repeats it), a niche (which formats and hooks work NOW across many creators, which fade, who to watch), words only (a voice sheet, a draft checked), a comparison (2 to 6 things on the same measures, any data: prices, plans, tools, models, accounts; every value with its source; a versus or comparison post card), or a creator links page (turn your latest videos, bonus packs & promo codes, or video instruction guides into a standalone kinetic HTML link-in-bio page — 3 variants × 3 glow color schemes × 5 floating element styles). Each analysis run ends in a report: an Account, Post or Niche report, one HTML file. A trend beats its own creator's usual, never the biggest number; scripts do the numbers; every claim carries its evidence. Hands the report to a planner connector. Use when the user asks why an account grows ("REA Viral: why is @x growing") or what works for it, why a post blew up, what is trending in a niche, which formats or hooks go viral, for a competitor teardown, a hook analysis, to write like a creator, to remake a viral format, to compare things for a post ("X vs Y", "compare A, B and C", "which is cheapest", a versus or comparison card), or to build a creator links page ("make me a links page from my latest videos", "link-in-bio page")."
 ---
 
 # REA Viral
@@ -28,6 +28,7 @@ Decide from what the user gave, before any setup question. Show no menu when the
 | "REA Viral: is `<topic>` still worth posting", "REA Viral topic check `<topic>`", "is `<topic>` saturated?" | **A topic check** (standalone or inside a niche run) | Saturation (how many posts & big accounts already broke out), 6h vs prior 6h momentum (rising / flat / fading), lateness vs first 100K+ post, one-line verdict, `TOPIC.md`, report block & `r6` card | `references/niche.md` ("Topic check") |
 | "How do they write?", "what hooks work in X?", a draft to check | **Words only** | How an account or a niche writes, its voice sheet or hooks, drafts; the user's own draft checked | `references/writing.md`, "Words only" |
 | Two to six things to set side by side: "X vs Y", "compare A, B and C", "which is cheapest / fastest", prices, plans, GPU rental, tools, models, a company's numbers, accounts | **A comparison** | Which is best on the measure that answers the question and by how much, what else differs, every value with its source and the day it was read; a **versus** card (2 items) or a **comparison** card (3 to 6) | `references/compare.md` |
+| "Make me a links page from my latest videos", "build a link-in-bio page", a video showcase / bonuses vault / video instructions page | **A links page** | A standalone kinetic HTML page (`links.html`) in 3 variants (`video`, `bonuses`, `instructions`) × 3 glow color schemes (`cyan`, `mint`, `ember`) × 5 floating styles (`glass`, `tags`, `keys`, `frames`, `caps`) | `references/links.md` |
 
 - Several accounts and no question about one of them: a niche, with those accounts as its seeds.
 - An account plus "what works in its niche": a niche, with that account as a seed.
@@ -94,6 +95,7 @@ Each way uses these in its own order (its reference has the exact commands):
 | Hand-over | The report (one file), the file for agents, the planner files | `build_report.py` | `handover.md` |
 | Comparison | 2 to 6 items on the same measures: sources checked, units converted, best of each row, ties, gaps, ranking, rows won, the facts a verdict may use | `compare.py` | `compare.md` |
 | Post picture | Make a 1080 × 1350 post card (30 layouts across 11 report types: `t1`–`t5`, `r1`–`r6`, `p1`–`p3`, `f1`–`f2`, `a1`–`a2`, `d1`, `w1`, `c1`, `x1`, versus `v1`–`v4`, comparison `m1`–`m4` × 7 styles) | `post_card.py`, `render_card.mjs` | `post.md` |
+| Links page | Build a standalone kinetic creator links page from your latest videos, bonuses or guides (3 variants × 3 themes × 5 floating styles) | `links_page.py` | `links.md` |
 | Making | A format as a video, checked against its recipe | `render_page.mjs`, `remake_check.py`, `check_app.py` | `remake.md` |
 
 Always `validate.py <run>` after writing the corpus, and go on only at 0 errors.
@@ -131,6 +133,11 @@ item's own page with the day and the line seen, empty said as empty → `compare
 **Words only**: the words of an account (`text_probe.py` on its folder, `voice.md`) or of a niche (`hooks.md`), drafts
 checked by `draft_check.py`; the user's own draft with no reference: the editor's pass and `draft_check.py <folder>
 <draft> --general` (general craft only).
+
+**A links page** (`rea-viral/links-<slug>/`): gather the user's own latest videos (from an account run via `--from-run`,
+`ytdlp_reader.py posts`, a data connector, or links pasted directly) → write/edit `links.json` → `links_page.py`
+(`--variant video|bonuses|instructions`, `--theme cyan|mint|ember`, `--float glass|tags|keys|frames|caps`, optional
+`--all-themes` / `--inline-posters`) → standalone `links.html` ready to open or drop onto Cloudflare Pages: `references/links.md`.
 
 ## How posts are written (the hooks), from every way in
 
@@ -170,6 +177,7 @@ and 3 formats (Format Radar)"; nothing saved, no line.
   GreenLight Motion or HyperFrames, the user's pick) or **Advanced** (GreenLight Dash's Rebuild by Style). Every
   result passes `remake_check.py` against the recipe (`references/remake.md`).
 - **Draft posts** in the voice or with the hooks measured, checked by `draft_check.py`, or **make a 1080 × 1350 post picture** (`post_card.py`, `references/post.md`: 30 layouts across teardowns, niche reports, topic checks, post reviews, format recipes, accounts, draft checks, voice, comments, compare-two, versus and comparison).
+- **Build a creator links page** from the user's own account run (`links_page.py --from-run <run>`, `references/links.md`: 3 variants × 3 themes × 5 floating styles).
 - **The next way in**, in one line: an account run offers the niche run for its niche; a post run offers its
   creator's account or its niche; a niche run starts from its strongest format and offers to go deeper into a creator
   who owns it.
@@ -207,6 +215,7 @@ rea-viral/topic-<slug>/                 a topic check: topic.json, topic_posts.c
                                         report.html report-light.html (post picture: card.json post-card.png)
 rea-viral/compare-<slug>/               a comparison: compare.json, compare_result.json, COMPARE.md, card.json,
                                         post-card.html post-card.png (post-cards/ for several layouts or styles)
+rea-viral/links-<slug>/                 a links page: links.json, links.html (links-variants/ for --all-themes)
 rea-viral/watch/                        Watch for every account
 ```
 
@@ -255,5 +264,5 @@ creators, finding posts) · `writing.md` (words, hooks, voice sheet, drafts, wor
 values, versus and comparison cards) · `data-shape.md` (every file
 and column) · `connections.md` (readers, what each costs in depth, a planner connector) · `numbers.md` (every measure)
 · `deep-read.md` (watching videos) · `comments.md` · `radar.md` (formats: one account's Format map, the formats of a
-niche, recipes) · `handover.md` (findings.json, what did not work, the reports, the planner files) · `growth.md` (growth mode: why an account grows, what to copy, the reply draft + `post-card.png`) · `post.md` (1080 × 1350 post cards: 30 layouts × 7 styles) · `remake.md`
+niche, recipes) · `handover.md` (findings.json, what did not work, the reports, the planner files) · `growth.md` (growth mode: why an account grows, what to copy, the reply draft + `post-card.png`) · `post.md` (1080 × 1350 post cards: 30 layouts × 7 styles) · `links.md` (creator links page: 3 variants × 3 glow themes × 5 floating styles, ready-to-host HTML) · `remake.md`
 (Basic, Standard: GreenLight Motion or HyperFrames, Advanced) · `watch.md` (Scout and Watch).

@@ -7,7 +7,7 @@ content; it reads public posts, measures them, watches the videos that matter, a
 a browser, plus the files behind it. It works with whatever reading tools your agent already has, and it never asks
 you for a password or a key.
 
-## Five ways in
+## Six ways in
 
 You do not pick from a menu. The skill picks the way from what you wrote.
 
@@ -30,6 +30,10 @@ You do not pick from a menu. The skill picks the way from what you wrote.
    held equal, reads each value on the item's own page with the day and the exact line seen, lets a script find the
    best of each row and how far the others are from it, and makes a post card: **versus** for 2 (4 layouts) or
    **comparison** for 3 to 6 (4 layouts).
+6. **A links page** ("make me a links page from my latest videos", "link-in-bio page"). Builds a ready-to-host,
+   single-file kinetic HTML page in **3 variants** (`video`, `bonuses`, `instructions`) × **3 glow themes** (`cyan`,
+   `mint`, `ember`) × **5 floating styles** (`glass`, `tags`, `keys`, `frames`, `caps`), with an interactive preview lab
+   in `skill/templates/links/index.html`.
 
 ## What comes out of each: a report
 

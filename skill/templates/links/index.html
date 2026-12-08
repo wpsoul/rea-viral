@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links Template · lab</title>
+<!-- Original creators.build/links design + Dot Grid backdrop + 4 redesigned floating element styles
+     replacing the plain round chips (Glass Tiles, Video Tags, Keyframes, Mini Frames). -->
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="lt-lab">
+<header class="lt-head">
+  <div class="lt-name">Links Template<span>lab</span></div>
+  <nav class="lt-tabs" role="tablist" aria-label="Template variant" id="tabs"></nav>
+  <a class="lt-open" id="open-full" href="page.html?v=video&theme=cyan&float=glass" target="_blank" rel="noopener">Open full page ↗</a>
+</header>
+
+<div class="lt-bar">
+  <div class="lt-grp">
+    <span class="lt-lbl">Floating icons</span>
+    <div class="lt-seg" role="group" aria-label="Floating elements style" id="float-seg"></div>
+  </div>
+  <span class="lt-desc" id="desc"></span>
+  <div class="lt-tools">
+    <span class="lt-lbl">Glow</span>
+    <div class="lt-seg" role="group" aria-label="Glow palette" id="themes"></div>
+    <span class="lt-lbl">View</span>
+    <div class="lt-seg" role="group" aria-label="Viewport layout" id="views"></div>
+  </div>
+</div>
+
+<main class="lt-stage" id="stage">
+  <figure class="lt-dev is-desk" id="dev-desk">
+    <div class="lt-dev-box"><iframe name="desk" title="Desktop preview" id="f-desk"></iframe></div>
+    <figcaption>Desktop · 1280 × 860</figcaption>
+  </figure>
+  <figure class="lt-dev is-phone" id="dev-phone">
+    <div class="lt-dev-box"><iframe name="phone" title="Phone preview" id="f-phone"></iframe></div>
+    <figcaption>Phone · 390 × 844</figcaption>
+  </figure>
+</main>
+
+<script src="lab.js"></script>
+</body>
+</html>

@@ -20,7 +20,10 @@ import urllib.request
 
 sys.dont_write_bytecode = True
 
-SKILL_VERSION = "0.5.1"  # 0.5.1 (2026-11-26): 13 new post-card layouts (p1-p3, f1-f2, a1-a2, d1, w1, c1, x1, r6),
+SKILL_VERSION = "0.7.0"  # 0.7.0 (2026-12-08): Creator Links Page generator (links_page.py + templates/links/:
+# 3 variants x 3 glow color schemes x 5 floating element styles) + interactive design lab.
+# 0.6.0 (2026-12-01): a comparison way in (compare.py) + 8 versus/comparison post-card layouts.
+# 0.5.1 (2026-11-26): 13 new post-card layouts (p1-p3, f1-f2, a1-a2, d1, w1, c1, x1, r6),
 # niche topic check (saturation + momentum + lateness), fresh posts included and marked "fresh / still growing",
 # covers_sheet exact cell check, video_probe subtitle fallbacks, trends outlier warnings, post_card fixes.
 # 0.5.0 (2026-11-24): growth mode (growth.py: why an account grows, the reply draft), Study view.

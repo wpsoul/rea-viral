@@ -2,7 +2,7 @@
 
 **Reverse engineer what goes viral: what worked for an account and what did not, why a post blew up, which formats
 and hooks work now in a niche, and how to make the format yourself. Plus fair, sourced comparisons of anything, made
-into versus and comparison post cards.**
+into versus and comparison post cards, and ready-to-host creator links pages.**
 
 REA Viral is an agent skill: written instructions plus small Python scripts that an AI agent follows. You ask your
 agent a question about social media content; it reads public posts with whatever reading tools it has, measures each
@@ -10,7 +10,7 @@ post against its own creator's usual, watches the videos that matter, and hands 
 plus the files behind it. YouTube Shorts, TikTok, Instagram, X, Threads and LinkedIn. It never asks you for a key or a
 password, and it posts nothing.
 
-## Five ways in
+## Six ways in
 
 There is no menu. The skill picks the way from what you wrote; when it cannot tell, it asks one line, an account
 first.
@@ -22,6 +22,7 @@ first.
 | **A niche**: a few words or tags, a list of accounts, or "what works now in X" (or "is `<topic>` still worth posting?") | Which video formats and hooks work now across many creators, or whether a rising topic is still worth posting | The **Niche report**: the formats of the niche (each by how many creators use it and how far it lifts them, rising or fading), which fade, a gallery of the formats with the posts that prove each, the posts that beat their own creator's usual, the hooks the winning posts open with, who to watch, a recipe per format — plus an optional **Topic check** verdict (48h saturation, 6h momentum, lateness, `TOPIC.md`, and `r6` card) |
 | **Words only**: "how do they write", "what hooks work in X", or a draft | How an account or a niche writes | A voice sheet or the niche's hooks; drafts in that voice, each checked; your own draft checked against general craft |
 | **A comparison**: "X vs Y", "compare A, B and C", "which is cheapest": prices, plans, GPU rental, tools, models, a company's numbers, or accounts | Which is best on the measure that answers the question, by how much, and what else differs | `COMPARE.md` (the table, the ranking, every value's source and the day it was read) and a post card: **versus** for 2 items (`v1`–`v4`), **comparison** for 3 to 6 (`m1`–`m4`) |
+| **A links page**: "make me a links page from my latest videos", "link-in-bio page" | Turns your latest videos, bonus packs & promo codes, or video instruction guides into a ready-to-host kinetic page | Standalone single-file `links.html` (**3 variants × 3 glow color schemes × 5 floating element styles**, zero build step) |
 
 ## What comes out
 
@@ -110,6 +111,26 @@ filled from the run's files, verbatim quote checks, and automatic text fitting.
   `post_card.py <folder>` (versus with `--pick a,b`, comparison with `--top N`; the method in
   [skill/references/compare.md](skill/references/compare.md)).
 
+## Creator links pages
+
+Turn your own latest videos (fetched from YouTube/social profiles or pasted directly), downloadable bonus packs &
+copyable promo codes, or video instruction guides into a standalone dark kinetic HTML link-in-bio page — ready to open
+locally or drop straight onto Cloudflare Pages, Netlify, or GitHub Pages with zero build step.
+
+- **3 content variants:** `video` (Video Showcase with hero loop, filterable carousel, cinema lightbox & tossed link pills),
+  `bonuses` (Links for Bonuses with timestamp jump chips, copyable promo codes & preview clips), and `instructions`
+  (Instructions List opening a scrollable video + step-by-step guide modal with copyable snippets).
+- **3 glow color schemes:** `cyan` (Electric Cyan), `mint` (Mint Studio), `ember` (Solar Ember) — plus custom brand theme overrides.
+- **5 floating element styles over a reactive Dot Grid (draggable physics + Vibe mode):** `glass` (Glass Tiles), `tags`
+  (Video Tags), `keys` (Keyframes), `frames` (Mini Frames using your video covers), and `caps` (3D Keycaps).
+- **Interactive design lab (preview all 3 variants × 3 color schemes × 5 floating styles side by side on Desktop & Phone):**
+  [Open live preview](https://raw.githack.com/wpsoul/rea-viral/main/skill/templates/links/index.html) ·
+  [Bonuses + Ember + Glass preset](https://raw.githack.com/wpsoul/rea-viral/main/skill/templates/links/index.html#v=bonuses&float=glass&theme=ember) ·
+  local file: [skill/templates/links/index.html](skill/templates/links/index.html) (double-click to preview offline).
+- **Ask your agent:** `"Make me a links page from my latest videos (Ember theme, Glass Tiles)"` or generate via CLI:
+  `python3 skill/scripts/links_page.py rea-viral/links-demo --from-run <account run> --variant video --theme ember --float glass`
+  (full schema & options in [skill/references/links.md](skill/references/links.md)).
+
 ## What it needs
 
 | Need | For | Without it |
@@ -170,15 +191,17 @@ skill/references/       account-run, post-run, niche (incl. Topic check), writin
                         connections, numbers, deep read, comments, radar (one account's Format map, the formats of a
                         niche), hand-over (the reports, what did not work, the planner files), growth (why an account
                         grows + post-card.png), compare (a comparison: sourced values, versus and comparison cards), post
-                        (1080 × 1350 post cards: 30 layouts × 7 styles), remake, watch
+                        (1080 × 1350 post cards: 30 layouts × 7 styles), links (creator links pages: 3 variants × 3 glow
+                        themes × 5 floating styles), remake, watch
 skill/scripts/          validate, analyze, post_probe, trends, topic_check, video_probe, covers_sheet, comment_tactics,
-                        text_probe, draft_check, formats_check, radar, growth, compare, post_card, render_card.mjs, build_report
-                        (+ report_post, report_niche, page_kit, brief, hand_over), ledger, watch, render_page.mjs,
-                        remake_check, check_app, readers/ytdlp_reader, readers/x_windows
+                        text_probe, draft_check, formats_check, radar, growth, compare, post_card, render_card.mjs,
+                        links_page, build_report (+ report_post, report_niche, page_kit, brief, hand_over), ledger,
+                        watch, render_page.mjs, remake_check, check_app, readers/ytdlp_reader, readers/x_windows
 skill/data/             writing-words.json and growth-words.json: the word lists (English today; files to extend and
                         translate)
 skill/templates/        basic-format.html (Basic page to start from), post/card.html (+ bundled OFL fonts and glass
-                        icons: 30 post card layouts × 7 styles, also an interactive preview lab)
+                        icons: 30 post card layouts × 7 styles, also an interactive preview lab), links/ (+ interactive
+                        Links Template Lab: 3 variants × 3 glow themes × 5 floating element styles)
 tests/                  the test suite and its made-up data
 OVERVIEW.md             the two-minute read
 ```
@@ -200,6 +223,15 @@ With the GreenLight Pulse connector's source at hand, `PULSE_MODEL=<its model.mj
 record against the connector's own model; without it that part says it is skipped.
 
 ## Status
+
+0.7.0 (2026-12-08): **creator links page generator & interactive lab** (`skill/references/links.md`, `links_page.py`,
+`skill/templates/links/`): turn your latest videos, downloadable bonus packs & promo codes, or video instruction guides
+into a standalone single-file kinetic HTML page — **3 variants** (`video`, `bonuses`, `instructions`) × **3 glow color
+schemes** (`cyan`, `mint`, `ember`, plus custom theme support) × **5 floating styles** (`glass`, `tags`, `keys`,
+`frames`, `caps`), reactive Dot Grid, Vibe mode, cinema video modal (supports local MP4, YouTube & Vimeo embeds, and
+social platform links), one-click promo/snippet copy, and `--from-run` / `--all-themes` / `--inline-posters` CLI
+options. Plus the full interactive desktop + mobile preview lab (`skill/templates/links/index.html`). New tests:
+`tests/test_links_page.py`, `tests/verify_links.mjs`.
 
 0.6.0 (2026-12-01): **a comparison, the fifth way in** (`skill/references/compare.md`, `compare.py`): 2 to 6 things on
 the same measures, any data, not only social accounts (prices, plans, GPU rental, tools, models, a company's numbers;

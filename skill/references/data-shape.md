@@ -409,6 +409,13 @@ against and an example: `references/compare.md`. `compare.py` writes `compare_re
 (`rea-viral/compare-result@1`: every value formatted, the best of each row, ties, gaps, ranks, rows won, the facts a
 verdict may use) and `COMPARE.md`; `post_card.py` reads `compare.json` itself and computes the items on each card again.
 
+## A links page run (0.7.0)
+
+`rea-viral/links-<slug>/links.json` (`rea-viral/links@1`): config (`variant`, `theme`, `float`), `brand`, optional
+`customTheme` and `compactSocials`, plus the chosen variant's block (`video`, `bonuses`, or `instructions`). Built
+directly or drafted from any account folder (`--from-run`) by `links_page.py`, which outputs a standalone single-file
+`links.html`. Full schema and options: `references/links.md`.
+
 ## The scripts' outputs
 
 `covers_sheet.json` (the sheets and, per tile, its sheet, post, ratio, and `cover` read or not read with `why`),

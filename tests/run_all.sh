@@ -34,6 +34,9 @@ step "post cards: post_card.py rules, standalone HTML, all 22 layouts and 7 styl
 python3 "$HERE/test_post_card.py" --work "$WORK/post-card"; check $? test_post_card.py
 step "a comparison (0.6.0): compare.py rules and numbers on a real RTX 4090 price run, --from-runs, versus v1-v4 and comparison m1-m4 cards at 3-6 items"
 python3 "$HERE/test_compare.py" --work "$WORK/compare"; check $? test_compare.py
+step "creator links page (0.7.0): links_page.py rules, variants x themes x floats, interactive lab & standalone HTML in empty folder"
+python3 "$HERE/test_links_page.py" --work "$WORK/links"; check $? test_links_page.py
+node "$HERE/verify_links.mjs" "$REPO/skill/templates/links/index.html" "$WORK/links-browser"; check $? verify_links.mjs
 step "Basic remake renderer: frame-exact (WebM clip, Playwright's Chromium)"
 python3 "$HERE/test_render.py" --work "$WORK/render-webm"; check $? "test_render.py webm"
 if [ -d "/Applications/Google Chrome.app" ] || command -v google-chrome >/dev/null 2>&1; then

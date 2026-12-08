@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Motion Studio · Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="template.css">
+</head>
+<body data-variant="video" data-theme="cyan" data-float="glass">
+
+<!-- Horizon glow, Vibe beams, reactive Dot Grid backdrop & redesigned floating icons -->
+<div class="sky" aria-hidden="true"></div>
+<div class="beams" aria-hidden="true"></div>
+<div class="bg-fx" id="bg-fx" aria-hidden="true">
+  <div class="fx-grid-base"></div>
+  <div class="fx-grid-lit"></div>
+  <div class="fx-grid-ring"></div>
+</div>
+<div class="pit" id="pit" aria-hidden="true"></div>
+
+<!-- Centered single-column kinetic links page -->
+<main class="shell" id="app"></main>
+
+<!-- Floating glassmorphic Now Playing pill (visible in Vibe mode) -->
+<div class="np" id="np" aria-hidden="true">
+  <div class="np-disc" aria-hidden="true"><span></span></div>
+  <div class="np-meta">
+    <span class="np-live">VIBE ON</span>
+    <span class="np-track" id="np-track">Midnight Cut · Studio Synth</span>
+  </div>
+  <button class="np-stop" id="np-stop" type="button" aria-label="Turn off vibe mode">
+    <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><rect x="3" y="3" width="10" height="10" rx="2"/></svg>
+  </button>
+</div>
+
+<!-- Cinema Lightbox Modal for playing any featured or strip video -->
+<div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-labelledby="cinema-title" hidden>
+  <div class="cinema-backdrop" data-close></div>
+  <div class="cinema-card">
+    <div class="cinema-top">
+      <div class="cinema-kicker">
+        <span class="cinema-badge" id="cinema-badge">VIDEO</span>
+        <span class="cinema-dur" id="cinema-dur">08:42</span>
+      </div>
+      <button class="cinema-close" id="cinema-close" type="button" aria-label="Close video player">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cinema-stage">
+      <video id="cinema-video" controls playsinline preload="metadata"></video>
+      <div class="cinema-embed" id="cinema-embed" hidden></div>
+    </div>
+    <div class="cinema-body">
+      <h3 class="cinema-title" id="cinema-title"></h3>
+      <p class="cinema-desc" id="cinema-desc"></p>
+      <div class="cinema-actions" id="cinema-actions" hidden>
+        <a class="cinema-ext-cta" id="cinema-ext" href="#" target="_blank" rel="noopener">Open video ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Full Instruction Modal (embedded video + full readable guide) -->
+<div class="cinema guide-modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="gm-title" hidden>
+  <div class="cinema-backdrop" data-gm-close></div>
+  <div class="cinema-card gm-card">
+    <div class="gm-top">
+      <div class="cinema-kicker">
+        <span class="cinema-badge" id="gm-badge">GUIDE</span>
+        <span class="cinema-dur" id="gm-meta">4 min read · 06:18</span>
+      </div>
+      <button class="cinema-close" id="gm-close" type="button" aria-label="Close instruction guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="gm-scroll" id="gm-scroll">
+      <div class="cinema-stage gm-stage">
+        <video id="gm-video" controls playsinline preload="metadata"></video>
+        <div class="cinema-embed" id="gm-embed" hidden></div>
+      </div>
+      <div class="gm-content">
+        <h3 class="gm-title" id="gm-title"></h3>
+        <p class="gm-intro" id="gm-intro"></p>
+        <div class="gm-points" id="gm-points"></div>
+        <div class="gm-snippet-wrap" id="gm-snippet-wrap" hidden>
+          <span class="gm-snippet-lbl" id="gm-snippet-lbl"></span>
+          <div class="snippet">
+            <code id="gm-snippet-code"></code>
+            <button class="snip-copy" id="gm-snippet-copy" type="button">Copy</button>
+          </div>
+        </div>
+        <div class="gm-tip" id="gm-tip" hidden></div>
+        <div class="gm-foot">
+          <a class="gm-cta" id="gm-cta" href="#" target="_blank" rel="noopener">
+            <span id="gm-cta-lbl">Download</span> <i>↗</i>
+          </a>
+          <div class="gm-nav" id="gm-nav">
+            <button class="gm-nav-btn" id="gm-prev" type="button" aria-label="Previous instruction">← Prev</button>
+            <button class="gm-nav-btn" id="gm-next" type="button" aria-label="Next instruction">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Subtle live toast for copy/action feedback -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="template.js"></script>
+</body>
+</html>
